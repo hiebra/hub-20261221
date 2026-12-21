@@ -1,0 +1,7 @@
+{
+  "default": "<HUB>",
+  "wikis": {
+    "hub": { "path": "<HUB>", "description": "llm-wiki hub: general knowledge, reusable across projects" }
+  },
+  "local_wikis": []
+}
