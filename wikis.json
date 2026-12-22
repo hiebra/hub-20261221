@@ -1,7 +1,15 @@
 {
   "default": "<HUB>",
   "wikis": {
-    "hub": { "path": "<HUB>", "description": "llm-wiki hub: general knowledge, reusable across projects" }
+    "hub": {
+      "path": "<HUB>",
+      "description": "llm-wiki hub: general knowledge, reusable across projects"
+    },
+    "incremental-repo-ingest": {
+      "path": "topics/incremental-repo-ingest",
+      "description": "Ingesta por referencia de repositorios git cambiantes en llm-wiki y compilación incremental a partir del diff entre commits",
+      "status": "active"
+    }
   },
   "local_wikis": []
 }
