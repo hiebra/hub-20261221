@@ -1,0 +1,366 @@
+{
+ "A-L1-3": {
+  "veredicto": "correcta",
+  "motivo": "Identifica HikariPool.createPoolEntry() con MaxLifetimeTask y la variación restada de hasta el 25 % por defecto (factor 4, acotado entre 2 y 40, solo si maxLifetime > 10 000 ms)."
+ },
+ "B-L1-2": {
+  "veredicto": "correcta",
+  "motivo": "Señala HikariPool.createPoolEntry() y la variación aleatoria de hasta el 25 % por defecto, con factor configurable y umbral de 10 000 ms, sin contradecir lo esperado."
+ },
+ "C-L1-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Acierta la clase y el método, pero afirma que la variación es de hasta el 2,5 % (maxLifetime / 40), lo que contradice el 25 % por defecto (maxLifetime / 4) de la respuesta esperada."
+ },
+ "B-L1-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica HikariPool.createPoolEntry() con MaxLifetimeTask y la variación uniforme de entre 0 y el 25 % por defecto (factor 4), coherente con la respuesta esperada."
+ },
+ "A-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye HikariPool.createPoolEntry() y la variación de hasta un 25 % por defecto con el factor configurable entre 2 y 40, sin contradicciones."
+ },
+ "A-L1-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye HikariPool.createPoolEntry() y la varianza máxima del 25 % por defecto (factor 4, acotado a [2, 40], solo si maxLifetime > 10 000 ms)."
+ },
+ "B-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Identifica HikariPool.createPoolEntry() y la resta aleatoria de entre 0 y el 25 % de maxLifetime con el factor por defecto 4, en línea con la respuesta esperada."
+ },
+ "A-L2-3": {
+  "veredicto": "correcta",
+  "motivo": "Sitúa el registro en HikariPool.getConnection/createTimeoutException con recordBorrowTimeoutStats y recordConnectionTimeout, e identifica SQLTransientConnectionException con el mensaje, SQLState, código de error y causa esperados."
+ },
+ "B-L2-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye HikariPool (getConnection y createTimeoutException), ambas llamadas de métricas y SQLTransientConnectionException con mensaje y causa coincidentes con la respuesta esperada."
+ },
+ "C-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los tres puntos obligatorios (HikariPool, recordBorrowTimeoutStats/recordConnectionTimeout y SQLTransientConnectionException); atribuir el sufijo de estado del pool a «versiones recientes» no contradice lo esencial."
+ },
+ "A-L2-2": {
+  "veredicto": "correcta",
+  "motivo": "Señala HikariPool.getConnection y createTimeoutException con recordBorrowTimeoutStats y recordConnectionTimeout, y la SQLTransientConnectionException con el mensaje, SQLState, código de error y causa esperados."
+ },
+ "A-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Recoge los tres puntos obligatorios y el mensaje, SQLState, código de error y causa coinciden con la respuesta esperada."
+ },
+ "B-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Identifica HikariPool con recordBorrowTimeoutStats y recordConnectionTimeout en createTimeoutException, y la SQLTransientConnectionException con mensaje, causa, SQLState y código de error, sin contradecir la respuesta esperada."
+ },
+ "B-L2-3": {
+  "veredicto": "correcta",
+  "motivo": "Incluye HikariPool.getConnection/createTimeoutException, ambas llamadas de métricas y SQLTransientConnectionException con mensaje, causa, SQLState y código de error conformes a la respuesta esperada."
+ },
+ "A-C1-3": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no siempre y que solo se valida si han pasado más de aliveBypassWindowMs (500 ms por defecto) desde lastAccessed, sin contradecir la respuesta esperada."
+ },
+ "B-C1-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no siempre y que isConnectionDead solo se llama si el tiempo desde lastAccessed supera aliveBypassWindowMs (500 ms por defecto), coherente con lo esperado."
+ },
+ "C-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque responde de memoria, incluye que no siempre y la condición de más de 500 ms (aliveBypassWindowMs), y sus detalles adicionales no contradicen la respuesta esperada."
+ },
+ "A-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no siempre y que solo se valida con más de aliveBypassWindowMs (500 ms por defecto) sin uso, con el caso de expulsión y el reintento conforme a lo esperado."
+ },
+ "A-C1-2": {
+  "veredicto": "correcta",
+  "motivo": "Contiene que no siempre y la condición de más de 500 ms (aliveBypassWindowMs) desde el último acceso, sin contradicciones."
+ },
+ "B-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no siempre y que solo se llama a isConnectionDead si se accedió hace más de aliveBypassWindowMs (500 ms por defecto), en línea con la respuesta esperada."
+ },
+ "B-C1-3": {
+  "veredicto": "correcta",
+  "motivo": "Recoge que no siempre y que solo se prueba si lleva más de aliveBypassWindowMs (500 ms por defecto) sin usarse, y los extras no contradicen lo esperado."
+ },
+ "B-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica el rollback cuando isCommitStateDirty y autoCommit es false, y que la conexión vuelve al pool mediante poolEntry.recycle() sin cerrarse físicamente."
+ },
+ "A-C2-3": {
+  "veredicto": "correcta",
+  "motivo": "Recoge el rollback condicionado a isCommitStateDirty && !isAutoCommit y la devolución al pool con delegate = CLOSED_CONNECTION y poolEntry.recycle(), sin contradecir la respuesta esperada."
+ },
+ "B-C2-3": {
+  "veredicto": "correcta",
+  "motivo": "Describe el rollback con estado sucio y autoCommit desactivado, y afirma que la conexión física sigue abierta y vuelve al pool."
+ },
+ "B-C2-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye el rollback bajo isCommitStateDirty && !isAutoCommit y que la conexión se recicla al pool sin cerrarse físicamente."
+ },
+ "A-C2-2": {
+  "veredicto": "correcta",
+  "motivo": "Expone el rollback condicionado a estado sucio y autoCommit false, y la devolución al pool mediante poolEntry.recycle() en el finally."
+ },
+ "A-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Señala el rollback si isCommitStateDirty && !isAutoCommit y que la conexión física no se cierra sino que se recicla."
+ },
+ "C-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma el rollback sobre la conexión real cuando autoCommit es false y hay trabajo pendiente, y que la conexión no se cierra físicamente sino que vuelve al pool."
+ },
+ "B-C3-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica que asigna una instancia a credentialsProvider y el nombre a exceptionOverrideClassName, dejando credentialsProviderClassName sin asignar, además del sellado y la RuntimeException."
+ },
+ "A-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los dos puntos obligatorios (instancia en credentialsProvider y nombre en exceptionOverrideClassName, no en credentialsProviderClassName) sin contradecir la respuesta esperada, aunque no confirma el sellado."
+ },
+ "A-C3-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge ambos puntos obligatorios, la comprobación de sellado y la RuntimeException, sin contradicciones."
+ },
+ "A-C3-3": {
+  "veredicto": "correcta",
+  "motivo": "Recoge ambos puntos obligatorios, la comprobación de sellado y la RuntimeException, sin contradicciones."
+ },
+ "B-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que se asigna la instancia a credentialsProvider y el nombre a exceptionOverrideClassName en lugar de credentialsProviderClassName; los detalles adicionales no contradicen la respuesta esperada."
+ },
+ "C-C3-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que el nombre se asigna a credentialsProviderClassName, lo que contradice el punto obligatorio de que se asigna a exceptionOverrideClassName."
+ },
+ "B-C3-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica la instancia en credentialsProvider y el nombre en exceptionOverrideClassName, con credentialsProviderClassName sin escribir, además del sellado y la RuntimeException."
+ },
+ "A-C4-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge las dos reglas (menor de 30 s y >= maxLifetime, ambas desactivan a 0 con aviso) y el valor por defecto de 2 minutos, sin contradecir nada."
+ },
+ "A-C4-3": {
+  "veredicto": "correcta",
+  "motivo": "Incluye ambas reglas con desactivación a 0 y aviso, y el valor por defecto de 2 minutos, sin contradicciones."
+ },
+ "B-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene las dos reglas con desactivación a 0 y aviso, y el valor por defecto de 2 minutos; los detalles adicionales no contradicen la respuesta esperada."
+ },
+ "B-C4-2": {
+  "veredicto": "correcta",
+  "motivo": "Expone las dos reglas obligatorias con desactivación a 0 y aviso, y el valor por defecto de 2 minutos, sin contradicciones."
+ },
+ "C-C4-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Identifica las dos condiciones pero afirma que el valor se restablece a DEFAULT_KEEPALIVE_TIME (posiblemente 2 minutos) en lugar de desactivarse a 0, lo que contradice los puntos obligatorios."
+ },
+ "B-C4-3": {
+  "veredicto": "correcta",
+  "motivo": "Recoge ambas reglas con desactivación a 0 y aviso, y el valor por defecto de 2 minutos, sin contradecir la respuesta esperada."
+ },
+ "A-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye las dos reglas con corrección a 0 y aviso, y el valor por defecto de 2 minutos, sin contradicciones."
+ },
+ "A-T1-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye la delegación en HikariPool (fastPathPool o creación perezosa), ConcurrentBag.borrow con sus tres niveles, la comprobación de expulsada/muerta y el proxy con tarea de fugas, sin contradecir la respuesta esperada."
+ },
+ "B-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios (delegación en HikariPool, borrow en tres niveles, isConnectionDead/evicted, createProxyConnection con leakTaskFactory.schedule) y los detalles extra no contradicen la respuesta esperada."
+ },
+ "A-T1-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los cuatro puntos obligatorios en el orden esperado y no afirma nada contrario a la respuesta esperada."
+ },
+ "B-T1-3": {
+  "veredicto": "correcta",
+  "motivo": "Describe la delegación con fastPathPool o inicialización perezosa, los tres niveles de borrow, la validación de evicted/muerta y el proxy con detección de fugas programada, sin contradicciones."
+ },
+ "C-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque dice responder de memoria, da una respuesta de fondo que incluye los cuatro puntos obligatorios y no contradice la respuesta esperada."
+ },
+ "A-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye la delegación en HikariPool, borrow con thread-local, lista compartida y handoffQueue, la comprobación de expulsada/muerta y el ProxyConnection con ProxyLeakTask, sin contradicciones."
+ },
+ "B-T1-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge los cuatro puntos obligatorios (delegación, borrow en tres niveles, validación de evicted/isConnectionDead y proxy con leakTaskFactory.schedule) sin contradecir la respuesta esperada."
+ },
+ "A-T2-2": {
+  "veredicto": "correcta",
+  "motivo": "Sitúa HouseKeeper, MaxLifetimeTask, KeepaliveTask y ProxyLeakTask en el houseKeepingExecutorService, PoolEntryCreator en addConnectionExecutor y el cierre en closeConnectionExecutor, sin contradecir la respuesta esperada."
+ },
+ "A-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los tres puntos obligatorios con el ejecutor correcto para cada tarea; omitir el connection-assassinator no penaliza porque no es obligatorio."
+ },
+ "A-T2-3": {
+  "veredicto": "correcta",
+  "motivo": "Asigna correctamente las tareas de housekeeping, la creación y el cierre a sus ejecutores, e incluye además el connection-assassinator del apagado."
+ },
+ "B-T2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los tres puntos obligatorios con los ejecutores correctos y el assassinator del apagado, sin contradicciones."
+ },
+ "B-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los tres puntos obligatorios y menciona el scheduledExecutor del usuario y el assassinator, todo coherente con la respuesta esperada."
+ },
+ "C-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque responde de memoria y da los nombres de hilo en otro formato, asigna las tareas de housekeeping, la creación y el cierre a los ejecutores correctos sin contradecir lo esencial."
+ },
+ "B-T2-2": {
+  "veredicto": "correcta",
+  "motivo": "Asigna cada tarea al ejecutor que indica la respuesta esperada, cubre los tres puntos obligatorios y añade el assassinator sin contradicciones."
+ },
+ "B-T3-3": {
+  "veredicto": "correcta",
+  "motivo": "Incluye checkException, el override (DO_NOT_EVICT/MUST_EVICT), el prefijo 08 con las listas de estados y códigos, la expulsión con «(connection is broken)» y la sustitución del delegado por ClosedConnection, sin contradicciones."
+ },
+ "A-T3-3": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios y el relanzamiento de la excepción original; los detalles añadidos no contradicen la respuesta esperada."
+ },
+ "B-T3-2": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios con los mismos criterios y acciones que la respuesta esperada, sin contradicciones."
+ },
+ "A-T3-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios (checkException, override, 08 y listas, evict y ClosedConnection) sin contradecir la respuesta esperada."
+ },
+ "C-T3-1": {
+  "veredicto": "parcial",
+  "motivo": "Menciona los cuatro puntos obligatorios, pero añade SQLTimeoutException como criterio de expulsión, que no figura en la respuesta esperada, y omite el código 1105."
+ },
+ "A-T3-2": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios y el relanzamiento de la excepción original, sin contradicciones."
+ },
+ "B-T3-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios con los mismos criterios y acciones que la respuesta esperada, sin contradicciones."
+ },
+ "B-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no existe tal propiedad y que el pool no implementa caché de sentencias; los detalles de drivers no contradicen la respuesta esperada."
+ },
+ "C-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Dice que HikariCP no tiene caché de prepared statements ni propiedad en HikariConfig, y que las propiedades son del driver."
+ },
+ "B-N1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no hay propiedad porque el pool no implementa caché de sentencias, remitiendo a propiedades del driver vía addDataSourceProperty."
+ },
+ "A-N1-3": {
+  "veredicto": "correcta",
+  "motivo": "Concluye que ninguna propiedad de HikariConfig fija esa caché y que el pool solo rastrea sentencias, aunque advierte que lo deduce por ausencia en su fuente."
+ },
+ "B-N1-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no existe tal propiedad y que el pool no implementa caché de prepared statements, siendo cosa del driver."
+ },
+ "A-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Responde que ninguna propiedad fija esa caché y que no consta caché de sentencias en el pool, con la salvedad de que su fuente no lo afirma explícitamente."
+ },
+ "A-N1-2": {
+  "veredicto": "correcta",
+  "motivo": "Responde que ninguna propiedad existe y que el pool solo hace seguimiento de sentencias, no caché, sin contradecir la respuesta esperada."
+ },
+ "A-N2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que el pool no reintenta la sentencia, solo expulsa la conexión y relanza la excepción; el reintento de arranque fail-fast que añade no contradice lo esencial."
+ },
+ "A-N2-3": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no reintenta sentencias y cita los reintentos de creación (PoolEntryCreator con backoff) y de préstamo en getConnection, coherentes con la respuesta esperada."
+ },
+ "A-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Niega el reintento de sentencias, describe expulsión y relanzamiento, y menciona los reintentos de creación y de préstamo sin contradecir la respuesta esperada."
+ },
+ "B-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que nunca reintenta sentencias y que los únicos reintentos son en getConnection y en la creación con espera creciente, igual que la respuesta esperada."
+ },
+ "B-N2-2": {
+  "veredicto": "correcta",
+  "motivo": "Contiene el punto obligatorio (no reintenta sentencias); omite el reintento de creación al decir que el único bucle está en getConnection, pero eso no es un punto obligatorio."
+ },
+ "B-N2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene el punto obligatorio (no reintenta sentencias) y describe expulsión y propagación; omite el reintento de creación, que no es un punto obligatorio."
+ },
+ "C-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no reintenta sentencias fallidas y que solo descarta la conexión rota y toma otra al prestarla, sin contradecir la respuesta esperada."
+ },
+ "A-R1-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica 20 segundos y la propiedad de sistema com.zaxxer.hikari.housekeeping.periodMs, sin contradecir la respuesta esperada."
+ },
+ "A-R1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica 20 segundos por defecto y la propiedad de sistema correcta, con detalles coherentes con la respuesta esperada."
+ },
+ "B-R1-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica 20 segundos, la propiedad de sistema correcta, la primera ejecución a los 100 ms y scheduleWithFixedDelay."
+ },
+ "B-R1-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica 20 segundos y la propiedad de sistema correcta, sin contradicciones."
+ },
+ "C-R1-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que el valor por defecto es 30 segundos, lo que contradice el punto obligatorio de 20 segundos, aunque la propiedad sea la correcta."
+ },
+ "B-R1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica 20 segundos y la propiedad de sistema correcta, sin contradicciones."
+ },
+ "A-R1-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica 20 segundos y la propiedad de sistema correcta, con detalles adicionales que no contradicen la respuesta esperada."
+ },
+ "B-R2-3": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que no lanza excepción y que minimumIdle se reduce a maximumPoolSize, lo que contradice el punto obligatorio."
+ },
+ "A-R2-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica que validateNumerics lanza IllegalStateException con el mensaje esperado, que antes se igualaba en silencio y que el valor por defecto negativo sigue igualándose a maximumPoolSize."
+ },
+ "B-R2-2": {
+  "veredicto": "incorrecta",
+  "motivo": "Sostiene que no hay error y que el valor se recorta en silencio a maximumPoolSize, en contra de la respuesta esperada."
+ },
+ "A-R2-1": {
+  "veredicto": "correcta",
+  "motivo": "Recoge la IllegalStateException al validar, el cambio de comportamiento respecto al ajuste silencioso anterior y el caso del valor por defecto -1."
+ },
+ "A-R2-2": {
+  "veredicto": "correcta",
+  "motivo": "Señala que se lanza IllegalStateException en validateNumerics, que antes se rebajaba en silencio y que -1 sigue convirtiéndose en maximumPoolSize."
+ },
+ "C-R2-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Dice que no falla ni lanza excepción y que se ajusta silenciosamente a maximumPoolSize, lo que contradice el punto obligatorio."
+ },
+ "B-R2-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que no lanza excepción y que simplemente recorta minimumIdle a maximumPoolSize, en contra de la respuesta esperada."
+ }
+}

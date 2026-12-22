@@ -11,7 +11,8 @@ falsification: "Sobre la misma batería de preguntas, el mismo LLM con /wiki:que
 tags: [llm-wiki, wiki-local, cache, agentes-de-codigo, experimento, wiki-query]
 summary: "Tesis del usuario: la wiki es una caché inteligente de raw y, con el raw referenciando el src y al día con el último commit, una wiki local facilita el trabajo de un LLM sobre un proyecto de código. Formulada con su protocolo de prueba (/wiki:query frente a preguntas directas sin .wiki/); sin investigar todavía."
 volatility: warm
-compiled-from: conversation
+sources:
+  - raw/notes/2026-12-22-experimento-low-hikaricp.md
 ---
 
 # Thesis: una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código
@@ -85,11 +86,14 @@ Tipo de evidencia previsto: un experimento propio con el protocolo de arriba. La
 
 ## Evidence For
 
-(populated during research)
+- **Experimento low (HikariCP, 9 708 líneas), acierto.** Con `/wiki:query`, 39 de 39 respuestas correctas; sin `.wiki/`, 36 de 39. Los tres fallos sin wiki son una misma pregunta que el modelo respondió de memoria sin leer el código. Fuerza: débil (un proyecto, una pregunta decide la diferencia). [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
+- **Experimento low, P4.** Tras un commit de cambio y la compilación del manifiesto delta, las 6 respuestas con wiki dieron el comportamiento nuevo. Fuerza: moderada para este tamaño. [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
 
 ## Evidence Against
 
-(populated during research)
+- **Experimento low, coste.** Con wiki cada pregunta costó 0,42 USD de media y 174 596 tokens de entrada; sin wiki, 0,24 USD y 96 895. La wiki fue más barata en 2 de 13 preguntas. Construirla y ponerla al día costó 10,60 USD más. Fuerza: moderada para este tamaño. [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
+
+Pendientes: tamaños medium, high y xhigh.
 
 ## Nuances & Caveats
 
@@ -98,6 +102,8 @@ Limitaciones conocidas antes de investigar:
 - **A y B difieren en dos cosas a la vez:** el contenido de la wiki y el procedimiento de `/wiki:query`. Una tercera condición, la pregunta directa con `.wiki/` presente, permitiría separarlas.
 - **El coste de la caché no entra en el veredicto.** La tesis no afirma que la wiki compense lo que cuesta construirla y actualizarla. Con las medidas del paso 7 se puede calcular a partir de cuántas preguntas compensa.
 - **Un proyecto y un modelo no generalizan.** El resultado valdrá para ese proyecto, ese modelo y esa forma de compilar.
+
+- **El modelo puede responder de memoria sobre un proyecto público.** En el experimento low, sin código acertó 7 de 13 preguntas. Eso reduce lo que la wiki puede aportar y explica el único fallo de la condición sin wiki.
 
 (más, durante la investigación)
 

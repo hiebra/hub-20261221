@@ -8,3 +8,4 @@ Last updated: 2026-12-22
 
 | File | Summary | Tags | Updated |
 |------|---------|------|---------|
+| [Experimento low: /wiki:query frente a pregunta directa sobre HikariCP](2026-12-22-experimento-low-hikaricp.md) | Primera ejecución del protocolo de la tesis, sobre HikariCP (49 clases, 9 708 líneas de producción). Con wiki: 39 de 39 respuestas correctas a 0,42 USD por pregunta. Sin wiki: 36 de 39 a 0,24 USD. Los tres fallos sin wiki son una misma pregunta que el modelo respondió de memoria sin leer el código. | experimento, wiki-query, wiki-local, hikaricp, claude-code, tamano-low | 2026-12-22 |

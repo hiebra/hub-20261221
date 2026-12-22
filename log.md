@@ -5,3 +5,4 @@
 ## [2026-12-22] research | incremental-repo-ingest: "ingesta incremental de un repo de código cambiante por referencia" → 19 sources ingested, 8 articles compiled
 ## [2026-12-22] init | Topic wiki local-wiki-code-cache created (topics/local-wiki-code-cache)
 ## [2026-12-22] thesis | local-wiki-code-cache: "wiki local como caché del código" formulated (investigating; no research run yet)
+## [2026-12-22] experiment | local-wiki-code-cache: low-size run (HikariCP) of /wiki:query vs direct question recorded; thesis still investigating

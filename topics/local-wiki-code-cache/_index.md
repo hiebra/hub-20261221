@@ -12,9 +12,9 @@ Last updated: 2026-12-22
 
 ## Statistics
 
-- Sources: 0 raw documents
+- Sources: 1 raw documents
 - Articles: 1 compiled wiki article
-- Outputs: 0 generated artifacts
+- Outputs: 1 generated artifacts
 - Last compiled: never
 - Last lint: 2026-12-22
 
@@ -29,8 +29,10 @@ Last updated: 2026-12-22
 
 ## Start Here
 
-- [Tesis: wiki local como caché del código](wiki/theses/wiki-local-como-cache-del-codigo.md) — formulada, sin investigar
+- [Tesis: wiki local como caché del código](wiki/theses/wiki-local-como-cache-del-codigo.md) — en investigación; hecho el tamaño low
+- [Experimento low: HikariCP](raw/notes/2026-12-22-experimento-low-hikaricp.md) — condiciones y resultados
 
 ## Recent Changes
 
-- 2026-12-22: Topic creado y tesis formulada con su protocolo de prueba. Sin fuentes ni veredicto.
+- 2026-12-22: Topic creado y tesis formulada con su protocolo de prueba.
+- 2026-12-22: Experimento low (HikariCP) ejecutado; proyecto `wiki-vs-direct` con scripts y datos.

@@ -10,3 +10,8 @@
 ## [2026-12-22] lint | local command: 0 critical, 1 warnings, 0 suggestions, 0 auto-fixed
 
 ## [2026-12-22] lint | local command: 0 critical, 0 warnings, 0 suggestions, 0 auto-fixed
+## [2026-12-22] project | wiki-vs-direct created (WHY.md, code/, data/low-hikaricp/)
+## [2026-12-22] ingest | raw/notes/2026-12-22-experimento-low-hikaricp.md (experiment run, low size)
+## [2026-12-22] thesis | evidence from the low-size run added; verdict still pending (medium, high, xhigh not run)
+
+## [2026-12-22] lint | local command: 0 critical, 0 warnings, 0 suggestions, 3 auto-fixed

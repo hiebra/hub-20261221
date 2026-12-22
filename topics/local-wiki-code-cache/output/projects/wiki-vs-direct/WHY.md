@@ -1,0 +1,22 @@
+# Wiki frente a pregunta directa
+
+Objetivo: comprobar con ejecuciones reales la tesis
+[wiki local como caché del código](../../../wiki/theses/wiki-local-como-cache-del-codigo.md).
+Se hace la misma batería de preguntas al mismo modelo en dos condiciones:
+con `/wiki:query` sobre un proyecto que tiene `.wiki/` al día, y con la
+pregunta directa sobre el mismo proyecto sin `.wiki/`. Se repite con proyectos
+Java Maven de cuatro tamaños (low, medium, high, xhigh).
+
+## Contenido
+
+- `code/ask.sh` — un turno de Claude Code sin interfaz en un directorio.
+- `code/run.py` — todas las preguntas, en cada condición, con repeticiones.
+- `code/summarize.py` — coste, tokens y llamadas a herramientas por turno.
+- `code/grade.py` — corrección contra la respuesta esperada, sin ver la condición.
+- `data/<tamaño>-<proyecto>/` — preguntas con su respuesta esperada, tabla de
+  turnos, respuestas, correcciones y copia de la wiki generada.
+
+## Estado
+
+- low (HikariCP): hecho el 2026-12-22. Resultados en `raw/notes/2026-12-22-experimento-low-hikaricp.md`.
+- medium, high, xhigh: sin empezar.
