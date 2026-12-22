@@ -1,0 +1,106 @@
+---
+title: "Thesis: una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código"
+type: thesis
+status: investigating
+created: 2026-12-22
+updated: 2026-12-22
+verdict: pending
+core_claim: "En un proyecto de código, una wiki local cuyo raw referencia el src y está al día con el último commit permite que un LLM responda sobre el proyecto mejor, o igual de bien con menos coste, usando /wiki:query que el mismo LLM sin acceso a .wiki/."
+key_variables: [acceso-a-la-wiki, wiki-al-dia-con-head, raw-que-referencia-src, acierto, coste-por-pregunta, tipo-de-pregunta]
+falsification: "Sobre la misma batería de preguntas, el mismo LLM con /wiki:query no supera en acierto ni en coste al LLM sin .wiki/, o acierta menos."
+tags: [llm-wiki, wiki-local, cache, agentes-de-codigo, experimento, wiki-query]
+summary: "Tesis del usuario: la wiki es una caché inteligente de raw y, con el raw referenciando el src y al día con el último commit, una wiki local facilita el trabajo de un LLM sobre un proyecto de código. Formulada con su protocolo de prueba (/wiki:query frente a preguntas directas sin .wiki/); sin investigar todavía."
+volatility: warm
+compiled-from: conversation
+---
+
+# Thesis: una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código
+
+> Enunciado original: «La wiki es una caché inteligente de raw y, como tal, una wiki local debería facilitar el trabajo de un LLM que opere sobre un proyecto de código (p. ej. Java Maven) si su raw referencia el src y está actualizado al último commit (para probar la tesis habría que usar un wiki:query y comparar con una batería de preguntas directas al mismo LLM pero sin acceso al directorio .wiki).»
+
+## Core Claim
+
+En un proyecto de código, una wiki local (`.wiki/`) cuyo `raw` referencia el `src` y está al día con el último commit permite que un LLM responda sobre el proyecto mejor, o igual de bien con menos coste, usando `/wiki:query` que el mismo LLM sin acceso a `.wiki/`.
+
+El enunciado contiene dos afirmaciones:
+
+1. **Conceptual.** La wiki es una caché inteligente de `raw`: una capa derivada y regenerable, que guarda síntesis en lugar de copias y cuyo contenido se puede rastrear hasta `raw`.
+2. **Empírica.** Con esa caché al día, el LLM trabaja mejor sobre el proyecto que leyendo el código directamente.
+
+Y dos condiciones, que la tesis da por cumplidas y no afirma:
+
+- **`raw` referencia el `src`.** El código no se copia: `raw` contiene manifiestos que fijan un commit y listan cada ruta con su blob SHA.
+- **Al día con el último commit.** El manifiesto más reciente apunta a `HEAD` y no queda ningún manifiesto sin compilar. Esta lectura incluye la compilación: un `raw` al día con una wiki sin recompilar no cuenta como caché al día. Es una interpretación del enunciado, pendiente de confirmar con su autor.
+
+## Key Variables
+
+- **Variable independiente: acceso a la wiki.** Condición A: `/wiki:query` con `.wiki/` al día. Condición B: la misma pregunta hecha directamente, sin `.wiki/`.
+- **Constantes:** modelo, harness, nivel de esfuerzo, repositorio y commit, texto de las preguntas, herramientas para leer el código.
+- **Variables dependientes:** acierto de la respuesta y coste por pregunta (tokens, llamadas a herramientas, tiempo).
+- **Moderadores:** tipo de pregunta, tamaño del proyecto y calidad de la compilación.
+
+## Testable Prediction
+
+- **P1.** En la batería, A acierta al menos tanto como B.
+- **P2.** A consume menos tokens y menos llamadas a herramientas que B.
+- **P3.** La ventaja de A es mayor en las preguntas transversales, que obligan a leer varios ficheros o módulos, y pequeña o nula en las que se resuelven en un solo fichero.
+- **P4.** Tras un commit que cambia un comportamiento y la puesta al día de la wiki, A responde con el comportamiento nuevo.
+
+## Falsification Criteria
+
+- A no supera a B ni en acierto ni en coste.
+- A acierta menos que B: la wiki introduce errores o devuelve el estado de un commit anterior.
+- P4 falla: con la wiki puesta al día, A sigue respondiendo con el comportamiento antiguo.
+
+## Test Protocol
+
+1. **Proyecto.** Un proyecto Java Maven fijado a un commit. Debe ser uno que el modelo no conozca de su entrenamiento (privado o reciente); si no, B puede responder de memoria.
+2. **Wiki.** `init --local`, ingesta por referencia con `/wiki:ingest-collection --manifest-only` y `/wiki:compile`. Se anota el coste de construirla.
+3. **Batería.** Las preguntas se escriben antes de ejecutar nada, cada una con su respuesta esperada comprobada en el código de ese commit. Tipos:
+   - localización (dónde se hace algo);
+   - comportamiento (qué ocurre cuando…);
+   - transversales (arquitectura, flujo entre módulos);
+   - inexistentes (algo que el proyecto no hace);
+   - cambio reciente (la respuesta cambió en el último commit, para P4).
+4. **Condiciones.** A y B con el mismo modelo y harness. En B, `.wiki/` se retira de la copia de trabajo; no basta con pedir que se ignore. Cada pregunta se hace en una sesión nueva.
+5. **Repeticiones.** Al menos tres por pregunta y condición.
+6. **Corrección.** Contra la respuesta esperada, sin saber de qué condición viene cada respuesta.
+7. **Medidas.** Acierto, tokens, llamadas a herramientas y tiempo por pregunta; aparte, coste de construir la wiki y de ponerla al día.
+
+## Assumptions
+
+- **La ingesta por referencia es viable.** Lo respalda el topic `incremental-repo-ingest`: [Ingesta incremental de repos git](../../../incremental-repo-ingest/wiki/topics/ingesta-incremental-de-repos-git.md). Allí está probada, con un repositorio de prueba, la generación del manifiesto inicial y de los manifiestos delta sin copiar código. No está probada la compilación sobre un repositorio real; este experimento sería la primera vez.
+- **La wiki se mantiene al día.** Quién la actualiza y cuándo queda fuera de la tesis.
+
+## Scope Boundary
+
+Fuera de la tesis:
+
+- El comportamiento con una wiki que no está al día.
+- El mecanismo de ingesta y de actualización (ver Assumptions).
+- Las tareas que modifican código. El protocolo mide preguntas y respuestas, que es solo una parte de «el trabajo de un LLM sobre un proyecto».
+- Wikis de conocimiento general no ligadas a un repositorio.
+
+Tipo de evidencia previsto: un experimento propio con el protocolo de arriba. La literatura sobre contexto precomputado para agentes de código sería un complemento.
+
+## Evidence For
+
+(populated during research)
+
+## Evidence Against
+
+(populated during research)
+
+## Nuances & Caveats
+
+Limitaciones conocidas antes de investigar:
+
+- **A y B difieren en dos cosas a la vez:** el contenido de la wiki y el procedimiento de `/wiki:query`. Una tercera condición, la pregunta directa con `.wiki/` presente, permitiría separarlas.
+- **El coste de la caché no entra en el veredicto.** La tesis no afirma que la wiki compense lo que cuesta construirla y actualizarla. Con las medidas del paso 7 se puede calcular a partir de cuántas preguntas compensa.
+- **Un proyecto y un modelo no generalizan.** El resultado valdrá para ese proyecto, ese modelo y esa forma de compilar.
+
+(más, durante la investigación)
+
+## Verdict
+
+**Status**: Investigating

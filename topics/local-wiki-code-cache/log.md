@@ -1,0 +1,12 @@
+# Wiki Activity Log
+
+## [2026-12-22] init | Wiki initialized
+
+## [2026-12-22] schema | created starter advisory topic guide schema.md
+## [2026-12-22] thesis | formulated "wiki local como caché del código" → wiki/theses/wiki-local-como-cache-del-codigo.md (status: investigating, no research run yet)
+
+## [2026-12-22] lint | local command: 1 critical, 2 warnings, 0 suggestions, 15 auto-fixed
+
+## [2026-12-22] lint | local command: 0 critical, 1 warnings, 0 suggestions, 0 auto-fixed
+
+## [2026-12-22] lint | local command: 0 critical, 0 warnings, 0 suggestions, 0 auto-fixed
