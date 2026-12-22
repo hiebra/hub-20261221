@@ -13,10 +13,13 @@ Java Maven de cuatro tamaños (low, medium, high, xhigh).
 - `code/run.py` — todas las preguntas, en cada condición, con repeticiones.
 - `code/summarize.py` — coste, tokens y llamadas a herramientas por turno.
 - `code/grade.py` — corrección contra la respuesta esperada, sin ver la condición.
+- `code/setup-wiki.sh` — wiki local con guía de compilación y manifiesto inicial.
+- `code/report.py` — tablas de resultados de una ejecución.
 - `data/<tamaño>-<proyecto>/` — preguntas con su respuesta esperada, tabla de
   turnos, respuestas, correcciones y copia de la wiki generada.
 
 ## Estado
 
 - low (HikariCP): hecho el 2026-12-22. Resultados en `raw/notes/2026-12-22-experimento-low-hikaricp.md`.
-- medium, high, xhigh: sin empezar.
+- medium (mybatis-3): hecho el 2026-12-22. Resultados en `raw/notes/2026-12-22-experimento-medium-mybatis.md`.
+- high, xhigh: sin empezar.

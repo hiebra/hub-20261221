@@ -6,3 +6,4 @@
 ## [2026-12-22] init | Topic wiki local-wiki-code-cache created (topics/local-wiki-code-cache)
 ## [2026-12-22] thesis | local-wiki-code-cache: "wiki local como caché del código" formulated (investigating; no research run yet)
 ## [2026-12-22] experiment | local-wiki-code-cache: low-size run (HikariCP) of /wiki:query vs direct question recorded; thesis still investigating
+## [2026-12-22] experiment | local-wiki-code-cache: medium-size run (mybatis-3) recorded; thesis still investigating

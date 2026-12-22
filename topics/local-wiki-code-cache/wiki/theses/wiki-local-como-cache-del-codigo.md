@@ -13,6 +13,7 @@ summary: "Tesis del usuario: la wiki es una caché inteligente de raw y, con el 
 volatility: warm
 sources:
   - raw/notes/2026-12-22-experimento-low-hikaricp.md
+  - raw/notes/2026-12-22-experimento-medium-mybatis.md
 ---
 
 # Thesis: una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código
@@ -88,12 +89,14 @@ Tipo de evidencia previsto: un experimento propio con el protocolo de arriba. La
 
 - **Experimento low (HikariCP, 9 708 líneas), acierto.** Con `/wiki:query`, 39 de 39 respuestas correctas; sin `.wiki/`, 36 de 39. Los tres fallos sin wiki son una misma pregunta que el modelo respondió de memoria sin leer el código. Fuerza: débil (un proyecto, una pregunta decide la diferencia). [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
 - **Experimento low, P4.** Tras un commit de cambio y la compilación del manifiesto delta, las 6 respuestas con wiki dieron el comportamiento nuevo. Fuerza: moderada para este tamaño. [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
+- **Experimento medium (mybatis-3, 40 139 líneas), P4.** Tras el commit de cambio y la compilación del delta, las 6 respuestas con wiki dieron el comportamiento nuevo. Poner la wiki al día costó casi lo mismo que en low (2,06 frente a 1,86 USD). Fuerza: moderada. [Nota del experimento](../../raw/notes/2026-12-22-experimento-medium-mybatis.md)
 
 ## Evidence Against
 
 - **Experimento low, coste.** Con wiki cada pregunta costó 0,42 USD de media y 174 596 tokens de entrada; sin wiki, 0,24 USD y 96 895. La wiki fue más barata en 2 de 13 preguntas. Construirla y ponerla al día costó 10,60 USD más. Fuerza: moderada para este tamaño. [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
+- **Experimento medium, acierto y coste.** Empate en acierto (39 de 39 con wiki y sin ella). Con wiki cada pregunta costó 0,51 USD y sin wiki 0,23; la wiki no fue más barata en ninguna de las 13 preguntas. Con cuatro veces más código que en low, el coste sin wiki no subió y el coste con wiki subió un 21 %. Construir la wiki costó 30,89 USD. Fuerza: moderada. [Nota del experimento](../../raw/notes/2026-12-22-experimento-medium-mybatis.md)
 
-Pendientes: tamaños medium, high y xhigh.
+Pendientes: tamaños high y xhigh.
 
 ## Nuances & Caveats
 
@@ -103,7 +106,7 @@ Limitaciones conocidas antes de investigar:
 - **El coste de la caché no entra en el veredicto.** La tesis no afirma que la wiki compense lo que cuesta construirla y actualizarla. Con las medidas del paso 7 se puede calcular a partir de cuántas preguntas compensa.
 - **Un proyecto y un modelo no generalizan.** El resultado valdrá para ese proyecto, ese modelo y esa forma de compilar.
 
-- **El modelo puede responder de memoria sobre un proyecto público.** En el experimento low, sin código acertó 7 de 13 preguntas. Eso reduce lo que la wiki puede aportar y explica el único fallo de la condición sin wiki.
+- **El modelo puede responder de memoria sobre un proyecto público.** Sin código acertó 7 de 13 preguntas en low y 11 de 13 en medium. Eso reduce lo que la wiki puede aportar y explica el único fallo de la condición sin wiki.
 
 (más, durante la investigación)
 
