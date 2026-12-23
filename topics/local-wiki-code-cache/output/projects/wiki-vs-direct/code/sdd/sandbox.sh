@@ -13,6 +13,12 @@ SOCK=$run/relay.sock; rm -f "$SOCK"; export SOCK
 python3 "$HERE/relay.py" out "$SOCK" >> "$run/relay.log" 2>&1 & relay=$!
 trap 'kill $relay 2>/dev/null' EXIT; trap 'exit 143' TERM INT
 for _ in $(seq 50); do [ -S "$SOCK" ] && break; sleep 0.1; done
+# WATCH=1 (runs that use the model): stop the run, with a warning, as soon as a Go usage window is exhausted
+if [ -n "${WATCH:-}" ]; then
+  me=$$; ( while sleep "${WATCH_EVERY:-60}"; do "$HERE/allowance.sh" 99 2> "$run/allowance.txt"; [ $? = 75 ] || continue
+    cp "$run/allowance.txt" "$run/STOPPED_BY_LIMIT"; pkill -KILL -P "$me" unshare; break; done ) & watch=$!
+  trap 'kill $relay $watch 2>/dev/null' EXIT
+fi
 unshare --kill-child -m -n -p -f --mount-proc bash -euo pipefail -c '
   python3 -c "import fcntl,socket,struct;s=socket.socket();fcntl.ioctl(s,0x8914,struct.pack(\"16sh\",b\"lo\",0x1|0x40))"
   st=$(mktemp -d /mnt/st.XXXX); mount -t tmpfs tmpfs "$st"; cd "$st"

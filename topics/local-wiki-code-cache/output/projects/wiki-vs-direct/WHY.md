@@ -53,3 +53,7 @@ reproducir cambios que un proyecto real hizo con OpenSpec.
 - **Adaptaciones del proyecto:** jclouds 2.7.0 público en lugar del 2.7.3 de un
   registro privado, y un OpenAPI mínimo en lugar del real, que es una
   especificación.
+- **Límite de OpenCode Go:** antes de cada ejecución, y cada minuto mientras
+  corre, `code/sdd/allowance.sh` mira el consumo. Si se agota un límite, avisa de
+  que seguir puede cobrar extra del saldo («Use balance») y corta la ejecución,
+  que se repite después.

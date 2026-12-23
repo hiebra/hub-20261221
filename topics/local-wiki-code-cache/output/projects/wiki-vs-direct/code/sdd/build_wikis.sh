@@ -15,7 +15,8 @@ for t in "$@"; do
   fi
   rm -f "$prev/.git/FETCH_HEAD"; rm -rf "$run/proj"; mkdir "$run/proj"; cp -a "$prev/." "$run/proj/"
   s=$(date +%s)
-  CONF=$X/conf/compile timeout 2700 "$C/sandbox.sh" "$run" opencode run --format json -m opencode-go/qwen3.8-flash --title compile --command wiki-compile -- "--local" < /dev/null > "$run/events.jsonl" 2> "$run/err.txt"
+  WATCH=1 CONF=$X/conf/compile timeout 2700 "$C/sandbox.sh" "$run" opencode run --format json -m opencode-go/qwen3.8-flash --title compile --command wiki-compile -- "--local" < /dev/null > "$run/events.jsonl" 2> "$run/err.txt"
   echo "$t exit=$? $(( $(date +%s)-s ))s articles=$(ls "$run"/proj/.wiki/wiki/{concepts,topics,references}/*.md | grep -vc _index)"
+  [ -e "$run/STOPPED_BY_LIMIT" ] && { cat "$run/STOPPED_BY_LIMIT"; echo "$t stopped: restore $prev/.wiki from the previous snapshot and repeat"; exit 75; }
   rm -rf "$prev/.wiki"; cp -a "$run/proj/.wiki" "$prev/.wiki"; cp -a "$run/proj/.wiki" "$X/wikis/$t"; rm -rf "$run"/{up,wk,proj}
 done

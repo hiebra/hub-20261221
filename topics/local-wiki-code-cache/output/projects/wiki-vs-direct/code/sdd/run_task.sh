@@ -13,7 +13,8 @@ cd "$run/proj"; printf 'build/\n.gradle/\n.wiki/\n' >> .gitignore
 git init -q -b main; git add -A; git -c user.name=dev -c user.email=dev@example.com commit -qm "Initial import"
 { echo "Implement this change in the project."; echo; cat "$X/tasks/$t/prompt.md"; } > "$run/prompt.txt"
 s=$(date +%s)
-CONF=$X/conf/$c timeout -k 10 "${TASK_TIMEOUT:-2400}" "$H/sandbox.sh" "$run" bash -c 'opencode run --format json -m opencode-go/qwen3.8-flash --title task -- "$(cat /tmp/x/prompt.txt)" < /dev/null' > "$run/events.jsonl" 2> "$run/err.txt"
+WATCH=1 CONF=$X/conf/$c timeout -k 10 "${TASK_TIMEOUT:-2400}" "$H/sandbox.sh" "$run" bash -c 'opencode run --format json -m opencode-go/qwen3.8-flash --title task -- "$(cat /tmp/x/prompt.txt)" < /dev/null' > "$run/events.jsonl" 2> "$run/err.txt"
 echo "{\"exit\": $?, \"seconds\": $(( $(date +%s)-s ))}" > "$run/turn.json"
+[ -e "$run/STOPPED_BY_LIMIT" ] && { cat "$run/STOPPED_BY_LIMIT"; echo "$t $c $r stopped: it will be repeated"; exit 75; }
 git add -A; git diff --cached --binary > "$run/result.patch"
 rm -rf "$run"/{up,wk}; touch "$run/done"
