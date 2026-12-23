@@ -1,14 +1,19 @@
 #!/usr/bin/env bash
 # sandbox.sh <run dir> <command...>: runs the command in its own mount, pid and network namespaces.
 # Visible: <run dir>/proj as /work/proj, the toolchain, OpenCode and its config. Hidden: every other
-# copy of the project, the specs, other runs, transcripts. Network: opencode.ai only, through relay.py.
+# copy of the project, the specs, other runs, transcripts. Network: opencode.ai only, through relay.py, started here for this run.
 # EXTRA: more directories to keep visible at their own path (qmd and its models).
-# Needs: S (runtime root), CONF (OpenCode config home), SOCK (unix socket of `relay.py out`).
+# Needs: S (runtime root), CONF (OpenCode config home).
 set -euo pipefail
 run=$(realpath "$1"); shift
 export run HERE=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$run"/{up,wk,data,state,cache}
-exec unshare -m -n -p -f --mount-proc bash -euo pipefail -c '
+# the network filter lives as long as this run
+SOCK=$run/relay.sock; rm -f "$SOCK"; export SOCK
+python3 "$HERE/relay.py" out "$SOCK" >> "$run/relay.log" 2>&1 & relay=$!
+trap 'kill $relay 2>/dev/null' EXIT; trap 'exit 143' TERM INT
+for _ in $(seq 50); do [ -S "$SOCK" ] && break; sleep 0.1; done
+unshare --kill-child -m -n -p -f --mount-proc bash -euo pipefail -c '
   python3 -c "import fcntl,socket,struct;s=socket.socket();fcntl.ioctl(s,0x8914,struct.pack(\"16sh\",b\"lo\",0x1|0x40))"
   st=$(mktemp -d /mnt/st.XXXX); mount -t tmpfs tmpfs "$st"; cd "$st"
   mkdir -p proj run gh oc tools conf; cp "$HERE/relay.py" relay.py
