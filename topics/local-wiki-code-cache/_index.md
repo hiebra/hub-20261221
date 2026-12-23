@@ -12,7 +12,7 @@ Last updated: 2026-12-23
 
 ## Statistics
 
-- Sources: 3 raw documents
+- Sources: 5 raw documents
 - Articles: 1 compiled wiki article
 - Outputs: 1 generated artifacts
 - Last compiled: never
@@ -33,6 +33,7 @@ Last updated: 2026-12-23
 - [Experimento low: HikariCP](raw/notes/2026-12-22-experimento-low-hikaricp.md) — condiciones y resultados
 - [Experimento medium: mybatis-3](raw/notes/2026-12-22-experimento-medium-mybatis.md) — condiciones, resultados y comparación con low
 - [Experimento medium con proyecto desconocido: fetcharr](raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md) — OpenCode Go y qwen3.8-flash
+- [Experimento con cambios reales: ai-dial-core, parcial](raw/notes/2026-12-23-experimento-cambios-reales-dial-core-parcial.md) — 13 de 24 ejecuciones
 
 ## Recent Changes
 
@@ -40,3 +41,4 @@ Last updated: 2026-12-23
 - 2026-12-22: Experimento low (HikariCP) ejecutado; proyecto `wiki-vs-direct` con scripts y datos.
 - 2026-12-22: Experimento medium (mybatis-3) ejecutado.
 - 2026-12-23: Medium repetido con un proyecto desconocido (fetcharr), OpenCode Go y qwen3.8-flash.
+- 2026-12-23: Protocolo de cambios reales (ai-dial-core); primera pasada a medias y lecciones de método.

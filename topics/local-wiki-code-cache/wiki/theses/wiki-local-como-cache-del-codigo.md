@@ -113,6 +113,8 @@ Limitaciones conocidas antes de investigar:
 - **El modelo puede responder de memoria sobre un proyecto público.** Sin código acertó 7 de 13 preguntas en low y 11 de 13 en medium. Eso reduce lo que la wiki puede aportar y explica el único fallo de la condición sin wiki.
 - **Una wiki al día puede ser falsa.** Estar compilada en `HEAD` no garantiza que lo escrito sea correcto: un error de compilación se sirve con la misma seguridad que un acierto, y `/wiki:query` no lo contrasta con el código.
 - **El caso favorable no está aislado.** La ejecución donde la wiki abarata cambia a la vez proyecto, modelo, harness y corrector respecto a la de mybatis-3.
+- **Preguntar no es trabajar sobre el proyecto.** La tarea de la prueba debe ser la misma actividad de la que habla la tesis; por indicación del autor, desde el 2026-12-23 se mide con cambios reales y no con preguntas. [Lecciones](../../raw/notes/2026-12-23-ll-medir-wiki-local-con-cambios-reales.md)
+- **Tener la wiki no es usarla.** En cada ejecución hay que verificar en las trazas que el modelo la consulta; con una indicación débil la ignoró. [Lecciones](../../raw/notes/2026-12-23-ll-medir-wiki-local-con-cambios-reales.md)
 
 (más, durante la investigación)
 
