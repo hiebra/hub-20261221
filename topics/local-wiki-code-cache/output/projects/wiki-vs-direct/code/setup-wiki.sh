@@ -2,6 +2,7 @@
 # setup-wiki.sh — give a project checkout a local .wiki/ ready for a first compile.
 #   setup-wiki.sh <project-dir> <collection> <title> [ref]
 # Creates the init --local structure by hand, adds the by-reference rules and
+# (SRC_DIRS overrides the ingested paths, for multi-module projects)
 # the baseline/delta compile guidance to schema.md, and writes the baseline
 # manifest of src/ at [ref] (default main). .wiki/ is ignored via .git/info/exclude.
 set -euo pipefail
@@ -119,5 +120,5 @@ a = "- In advisory mode, compilation explains deliberate deviations; in strict m
 assert a in t; t = t.replace(a, a + guide)
 p.write_text(t)
 PY
-bash "$ingest/output/projects/git-delta-manifest/code/git-delta-manifest.sh" $W "$coll" . "$ref" 'src/'
+bash "$ingest/output/projects/git-delta-manifest/code/git-delta-manifest.sh" $W "$coll" . "$ref" ${SRC_DIRS:-src/}
 "$lint" lint --fix $W | tail -3
