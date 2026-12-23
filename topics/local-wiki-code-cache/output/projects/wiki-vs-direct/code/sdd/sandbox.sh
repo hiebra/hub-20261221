@@ -15,7 +15,7 @@ trap 'kill $relay 2>/dev/null' EXIT; trap 'exit 143' TERM INT
 for _ in $(seq 50); do [ -S "$SOCK" ] && break; sleep 0.1; done
 # WATCH=1 (runs that use the model): stop the run, with a warning, as soon as a Go usage window is exhausted
 if [ -n "${WATCH:-}" ]; then
-  me=$$; ( while sleep "${WATCH_EVERY:-60}"; do "$HERE/allowance.sh" 99 2> "$run/allowance.txt"; [ $? = 75 ] || continue
+  me=$$; ( while sleep "${WATCH_EVERY:-60}"; do rc=0; "$HERE/allowance.sh" 99 2> "$run/allowance.txt" || rc=$?; [ $rc = 75 ] || continue  # set -e is on
     cp "$run/allowance.txt" "$run/STOPPED_BY_LIMIT"; pkill -KILL -P "$me" unshare; break; done ) & watch=$!
   trap 'kill $relay $watch 2>/dev/null' EXIT
 fi
