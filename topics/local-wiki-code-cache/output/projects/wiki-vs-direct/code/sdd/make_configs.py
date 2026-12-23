@@ -11,7 +11,8 @@ There is no network. Compile with `gradle :server:compileJava`; run one test cla
 Work on your own until the change is finished; nobody can answer questions.
 """
 WIKI="""This project has a local LLM wiki in `.wiki/`: a compiled, up-to-date summary of this source code.
-Use the `wiki-manager` skill and/or the wiki commands to consult it when you need to understand the project.
+Consult it first, with the `wiki-manager` skill and/or the wiki commands, to locate and understand the code the
+change affects, before you explore the source. Subagents must do the same.
 Do not modify `.wiki/`.
 """
 QMD="""The wiki is indexed with qmd, a local search engine. Find articles with `qmd search "<keywords>" -n 5`
