@@ -1,0 +1,26 @@
+{
+ "id": "T3",
+ "commit": "75f1ea6901ef22c9f4eca35d0e586cfcc4bf2ae5",
+ "base": "9754c0e7e02e3befd74fc8b43ad5bdf4f29b6b92",
+ "kind": "modificacion",
+ "date": "2026-11-09",
+ "change": "2026-11-09-deployment-id-header-all-deployments",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/FeaturesApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/controller/DeploymentPostControllerTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/controller/ResponseItemControllerTest.java"
+ ],
+ "main": [
+  "server/src/main/java/com/epam/aidial/core/server/controller/BaseDeploymentPostController.java",
+  "server/src/main/java/com/epam/aidial/core/server/controller/DeploymentFeatureController.java",
+  "server/src/main/java/com/epam/aidial/core/server/controller/ResponseItemController.java",
+  "server/src/main/java/com/epam/aidial/core/server/controller/anthropic/MessagesBaseController.java",
+  "server/src/main/java/com/epam/aidial/core/server/service/ResponsesApiClient.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/FeaturesApiTest.java"
+ ],
+ "judge_classes": [
+  "FeaturesApiTest"
+ ]
+}

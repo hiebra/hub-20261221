@@ -1,0 +1,29 @@
+{
+ "id": "T2",
+ "commit": "6dae044afb008e99cdd044ae1dcb97385c4fbefc",
+ "base": "b1759c61833ffa1fed1bcb3c332f5ca4e0c75f38",
+ "kind": "correccion",
+ "date": "2026-11-03",
+ "change": "2026-11-03-validate-routes-on-write",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/AdminApplyApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/AdminValidateApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ConfigEntityWriteApiTest.java"
+ ],
+ "main": [
+  "server/src/main/java/com/epam/aidial/core/server/config/ConfigPostProcessor.java",
+  "server/src/main/java/com/epam/aidial/core/server/controller/ConfigResourceController.java",
+  "server/src/main/java/com/epam/aidial/core/server/service/config/ConfigApplyService.java",
+  "server/src/main/java/com/epam/aidial/core/server/service/config/ConfigValidationService.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/AdminApplyApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/AdminValidateApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ConfigEntityWriteApiTest.java"
+ ],
+ "judge_classes": [
+  "AdminApplyApiTest",
+  "AdminValidateApiTest",
+  "ConfigEntityWriteApiTest"
+ ]
+}

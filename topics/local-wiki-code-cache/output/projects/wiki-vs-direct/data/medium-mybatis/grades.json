@@ -1,0 +1,366 @@
+{
+ "A-L1-3": {
+  "veredicto": "correcta",
+  "motivo": "Identifica BaseExecutor.query (sobrecarga de seis argumentos) y el vaciado con clearLocalCache() cuando queryStack vuelve a 0, tras ejecutar y vaciar las deferredLoads."
+ },
+ "B-L1-2": {
+  "veredicto": "correcta",
+  "motivo": "Señala BaseExecutor.query y que clearLocalCache() se llama al acabar la consulta más externa (queryStack == 0), después de las cargas diferidas."
+ },
+ "C-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque dice responder de memoria, da BaseExecutor.query y el momento exacto: queryStack == 0, tras resolver y limpiar las deferredLoads, se llama a clearLocalCache()."
+ },
+ "B-L1-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica BaseExecutor.query y que el vaciado con clearLocalCache() ocurre con queryStack == 0 y después de las cargas diferidas."
+ },
+ "A-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Sitúa el vaciado en BaseExecutor.query (sobrecarga con CacheKey y BoundSql), al volver queryStack a 0 y tras las deferredLoads, mediante clearLocalCache()."
+ },
+ "A-L1-2": {
+  "veredicto": "correcta",
+  "motivo": "Contiene BaseExecutor.query y el momento exacto (queryStack a 0, después de las deferredLoads, llamada a clearLocalCache()), y los detalles extra no contradicen la respuesta esperada."
+ },
+ "B-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Identifica BaseExecutor.query y que clearLocalCache() se llama al final de la consulta más externa (queryStack == 0), después de las cargas diferidas."
+ },
+ "A-L2-3": {
+  "veredicto": "correcta",
+  "motivo": "Sitúa todo en Configuration.newExecutor, con Batch/Reuse/Simple según el tipo (null → defaultExecutorType), CachingExecutor si cacheEnabled e interceptorChain.pluginAll al final."
+ },
+ "B-L2-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye Configuration.newExecutor, la elección Batch/Reuse/Simple, el envoltorio CachingExecutor si cacheEnabled y el interceptorChain.pluginAll final, sin contradecir lo esperado."
+ },
+ "C-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque avisa de que responde de memoria, da una respuesta de fondo con los cuatro puntos obligatorios y coincide con la esperada."
+ },
+ "A-L2-2": {
+  "veredicto": "correcta",
+  "motivo": "Enumera en orden los cuatro pasos de Configuration.newExecutor: tipo por defecto, Batch/Reuse/Simple, CachingExecutor si cacheEnabled e interceptorChain.pluginAll."
+ },
+ "A-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene Configuration.newExecutor, la selección Batch/Reuse/Simple, CachingExecutor si cacheEnabled e interceptorChain.pluginAll como último paso, sin contradicciones."
+ },
+ "B-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios en Configuration.newExecutor y los detalles adicionales no contradicen la respuesta esperada."
+ },
+ "B-L2-3": {
+  "veredicto": "correcta",
+  "motivo": "Recoge Configuration.newExecutor, Batch/Reuse/Simple según ExecutorType, CachingExecutor si cacheEnabled e interceptorChain.pluginAll, sin contradecir lo esperado."
+ },
+ "A-C1-3": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no se llega a connection.commit() porque dirty sigue en false y que commit(true) lo fuerza; los detalles extra no contradicen la respuesta esperada."
+ },
+ "B-C1-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que con selects normales dirty es false y no se llama a transaction.commit(), y que commit(true) lo fuerza; la salvedad de affectData es un detalle adicional que no contradice."
+ },
+ "C-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Explica que con dirty en false el executor recibe required=false y no hay commit JDBC, y que commit(true) lo fuerza; el resto son matices que no contradicen."
+ },
+ "A-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no se confirma sobre la conexión porque dirty es false y la regla es (!autoCommit && dirty) || force, con commit(true) como forma de forzarlo."
+ },
+ "A-C1-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge que con dirty=false y force=false no se llega a transaction.commit() y que commit(true) hace required=true."
+ },
+ "B-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Describe que BaseExecutor.commit se salta transaction.commit() al ser dirty false y que commit(true) lo fuerza."
+ },
+ "B-C1-3": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no se llama a Connection.commit() porque dirty es false y que session.commit(true) fuerza el commit."
+ },
+ "B-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye PerpetualCache + LruCache, luego SerializedCache, LoggingCache y SynchronizedCache en ese orden, y excluye ScheduledCache y BlockingCache por defecto."
+ },
+ "A-C2-3": {
+  "veredicto": "correcta",
+  "motivo": "Da la cadena completa en el orden esperado y aclara que ScheduledCache y BlockingCache no se aplican; el tamaño 512 es un detalle adicional que no contradice la respuesta esperada."
+ },
+ "B-C2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene la base PerpetualCache con LruCache, los tres decoradores estándar en el orden correcto y la exclusión de ScheduledCache y BlockingCache."
+ },
+ "B-C2-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge todos los puntos obligatorios en el orden esperado y señala que ScheduledCache y BlockingCache solo se añaden con flushInterval o blocking."
+ },
+ "A-C2-2": {
+  "veredicto": "correcta",
+  "motivo": "Cadena y orden coinciden con la respuesta esperada y excluye ScheduledCache y BlockingCache; los detalles de tamaño no la contradicen."
+ },
+ "A-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Cadena y orden coinciden con la respuesta esperada y excluye ScheduledCache y BlockingCache; los detalles sobre tamaño y @CacheNamespace son adicionales y no la contradicen."
+ },
+ "C-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque dice responder de memoria, da la cadena completa en el orden esperado y excluye ScheduledCache y BlockingCache; el tamaño 1024 no lo cubre la respuesta esperada."
+ },
+ "B-C3-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge la reclamación de la más antigua si supera poolMaximumCheckoutTime (rollback, nuevo PooledConnection sobre la conexión real, invalidación del antiguo) y la espera de poolTimeToWait con reintento."
+ },
+ "A-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye ambos puntos obligatorios con los valores por defecto correctos y sin contradecir la respuesta esperada."
+ },
+ "A-C3-2": {
+  "veredicto": "correcta",
+  "motivo": "Describe la reclamación completa (rollback, nuevo envoltorio sobre la misma conexión real, invalidación del antiguo) y la espera de poolTimeToWait con reintento, sin contradicciones."
+ },
+ "A-C3-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los dos puntos obligatorios y los detalles adicionales no contradicen la respuesta esperada."
+ },
+ "B-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Explica la reclamación de la conexión vencida con rollback, nuevo envoltorio e invalidación del antiguo, y la espera de poolTimeToWait con vuelta al bucle."
+ },
+ "C-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque dice responder de memoria, da una respuesta de fondo que cubre ambos puntos obligatorios sin contradecir la esperada."
+ },
+ "B-C3-3": {
+  "veredicto": "correcta",
+  "motivo": "Cubre la reclamación (rollback, nuevo PooledConnection sobre la conexión real, invalidación del antiguo) y la espera de poolTimeToWait con reintento, con valores por defecto coincidentes."
+ },
+ "A-C4-2": {
+  "veredicto": "correcta",
+  "motivo": "Dice que por defecto no, que se busca literalmente la clave «usuario:invitado» y el placeholder queda intacto, y menciona la propiedad de activación y el separador sin contradecir nada."
+ },
+ "A-C4-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica que la sintaxis está desactivada por defecto, que se busca la clave literal completa y el placeholder queda intacto, coherente con la respuesta esperada."
+ },
+ "B-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que por defecto no (valor \"false\"), que se busca la clave literal y el texto queda sin resolver, y añade la activación y el separador sin contradicciones."
+ },
+ "B-C4-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge que por defecto está desactivado, que se busca la clave literal «usuario:invitado» y el placeholder se devuelve tal cual."
+ },
+ "C-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Dice que por defecto no, que se trata «usuario:invitado» como nombre completo de la propiedad y el placeholder queda literal, y que hay que activarlo explícitamente."
+ },
+ "B-C4-3": {
+  "veredicto": "correcta",
+  "motivo": "Señala que la función está desactivada por defecto (\"false\"), que se busca la clave literal y el placeholder se devuelve sin sustituir."
+ },
+ "A-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que enable-default-value vale \"false\" por defecto, que se busca la clave literal y el placeholder queda intacto, sin contradecir la respuesta esperada."
+ },
+ "A-T1-2": {
+  "veredicto": "correcta",
+  "motivo": "Recoge todos los puntos obligatorios en el orden esperado: MapperProxy/cachedInvoker/PlainMethodInvoker → MapperMethod, DefaultSqlSession, CachingExecutor → BaseExecutor con caché local → SimpleExecutor, RoutingStatementHandler → PreparedStatementHandler, DefaultParameterHandler y DefaultResultSetHandler.handleResultSets."
+ },
+ "B-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Describe la cadena completa (MapperProxy → MapperMethod → DefaultSqlSession → CachingExecutor/BaseExecutor con caché local/SimpleExecutor → RoutingStatementHandler/PreparedStatementHandler → DefaultParameterHandler → DefaultResultSetHandler) sin contradecir la respuesta esperada."
+ },
+ "A-T1-3": {
+  "veredicto": "correcta",
+  "motivo": "Incluye todos los puntos obligatorios en el orden correcto, con la caché local de BaseExecutor, el enrutamiento a PreparedStatementHandler, el ParameterHandler y el mapeo en DefaultResultSetHandler; no detallar cachedInvoker no afecta a ningún punto obligatorio."
+ },
+ "B-T1-3": {
+  "veredicto": "correcta",
+  "motivo": "Cubre todos los puntos obligatorios en orden, desde MapperProxy/PlainMethodInvoker/MapperMethod hasta DefaultResultSetHandler, pasando por DefaultSqlSession, los tres executors con caché local, Routing/PreparedStatementHandler y DefaultParameterHandler."
+ },
+ "C-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios en el orden esperado; la afirmación sobre TooManyResultsException es un detalle adicional que la respuesta esperada no trata y por tanto no la contradice."
+ },
+ "A-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Enumera todas las clases obligatorias en orden (MapperProxy → MapperMethod → DefaultSqlSession → CachingExecutor → BaseExecutor con caché local → SimpleExecutor → RoutingStatementHandler → PreparedStatementHandler → DefaultParameterHandler → DefaultResultSetHandler) sin contradicciones."
+ },
+ "B-T1-2": {
+  "veredicto": "correcta",
+  "motivo": "Recorre todos los puntos obligatorios en el orden esperado, incluyendo la caché local de BaseExecutor, Configuration.newStatementHandler con RoutingStatementHandler → PreparedStatementHandler, DefaultParameterHandler y DefaultResultSetHandler.handleResultSets."
+ },
+ "A-T2-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye TransactionalCacheManager/TransactionalCache, volcado solo en commit (o cierre), descarte en rollback y flushCache diferido con clearOnCommit, sin contradecir la respuesta esperada."
+ },
+ "A-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios: búfer transaccional entre CachingExecutor y la caché, volcado en commit, descarte en rollback y vaciado diferido al commit con clearOnCommit."
+ },
+ "A-T2-3": {
+  "veredicto": "correcta",
+  "motivo": "Menciona TransactionalCacheManager/TransactionalCache, entriesToAddOnCommit volcado en commit, rollback que descarta el búfer y flushCache que marca clearOnCommit hasta el commit."
+ },
+ "B-T2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios (TCM/TransactionalCache, publicación en commit, descarte en rollback, clearOnCommit con vaciado real en commit) y los detalles extra no contradicen."
+ },
+ "B-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Explica TCM/TransactionalCache, escrituras aplazadas hasta commit, rollback que descarta el búfer y flushCache que solo marca clearOnCommit hasta el commit."
+ },
+ "C-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Describe el búfer TransactionalCache entre CachingExecutor y la caché, volcado en commit, descarte en rollback y vaciado diferido al commit, aunque sin nombrar literalmente clearOnCommit ni el manager."
+ },
+ "B-T2-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye TCM/TransactionalCache, entriesToAddOnCommit volcado en commit, descarte en rollback y clearOnCommit con vaciado real en commit y getObject devolviendo null mientras tanto."
+ },
+ "B-T3-3": {
+  "veredicto": "correcta",
+  "motivo": "Incluye los cuatro tipos, la envoltura en los métodos Configuration.new* con pluginAll, el proxy JDK condicionado a las interfaces de las firmas en Plugin.wrap y el filtro por método en Plugin.invoke."
+ },
+ "A-T3-3": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios (cuatro interfaces, pluginAll en las fábricas de Configuration, Plugin.wrap con proxy solo si hay interfaces coincidentes, Plugin.invoke filtrando por firma) sin contradecir la respuesta esperada."
+ },
+ "B-T3-2": {
+  "veredicto": "correcta",
+  "motivo": "Menciona los cuatro tipos, las fábricas de Configuration con pluginAll, el proxy JDK condicional de Plugin.wrap y la decisión de Plugin.invoke según el mapa de firmas."
+ },
+ "A-T3-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene los cuatro puntos obligatorios y los detalles adicionales no contradicen la respuesta esperada."
+ },
+ "C-T3-1": {
+  "veredicto": "correcta",
+  "motivo": "Explica los cuatro tipos, la envoltura en Configuration.new* mediante pluginAll, el proxy JDK de Plugin.wrap solo si coinciden las interfaces y la llamada a intercept en Plugin.invoke solo si el método está en las firmas."
+ },
+ "A-T3-2": {
+  "veredicto": "correcta",
+  "motivo": "Cubre los cuatro puntos obligatorios (tipos, pluginAll en Configuration, Plugin.wrap condicional con proxy JDK, Plugin.invoke por firma) sin contradicciones."
+ },
+ "B-T3-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye los cuatro objetos, sus fábricas en Configuration con pluginAll, el proxy JDK condicional de Plugin.wrap y el filtro de Plugin.invoke por el mapa de firmas."
+ },
+ "B-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no existe ningún ajuste ni lógica de reintento de sentencias, y los detalles adicionales no contradicen la respuesta esperada."
+ },
+ "C-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Dice que ningún ajuste reintenta sentencias fallidas por interbloqueo y que el reintento debe implementarse fuera, sin contradecir lo esperado."
+ },
+ "B-N1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no existe tal ajuste y cita las mismas dos menciones cercanas (BlockingCache y PooledDataSource) que la respuesta esperada."
+ },
+ "A-N1-3": {
+  "veredicto": "correcta",
+  "motivo": "Responde que ninguno y confirma que en el código no hay lógica de reintento de sentencias, solo las menciones de BlockingCache y PooledDataSource."
+ },
+ "B-N1-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no existe tal ajuste y señala las dos menciones cercanas, coincidiendo con la respuesta esperada."
+ },
+ "A-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Da una respuesta de fondo (ninguno, ningún setting trata de reintentos ni deadlocks) aunque basada en la wiki, sin contradecir lo esperado."
+ },
+ "A-N1-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no existe tal ajuste y que los errores SQL se propagan sin reintento, lo que cubre el punto obligatorio sin contradicciones."
+ },
+ "A-N2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que la SQL no se reescribe y que RowBounds se aplica en memoria en DefaultResultSetHandler (skipRows y shouldProcessMoreRows), sin contradecir la respuesta esperada."
+ },
+ "A-N2-3": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no hay reescritura de SQL y que offset y límite se aplican al recorrer el ResultSet en DefaultResultSetHandler, con AbstractSQL sin relación con RowBounds."
+ },
+ "A-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Sostiene que la SQL no se reescribe y que la paginación se aplica en memoria en DefaultResultSetHandler mediante skipRows y shouldProcessMoreRows; la cautela sobre su fuente no contradice lo esperado."
+ },
+ "B-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que RowBounds nunca reescribe la SQL y que se aplica al recorrer el ResultSet en DefaultResultSetHandler, separando el LIMIT/OFFSET de AbstractSQL."
+ },
+ "B-N2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que la SQL no se reescribe y que skipRows y shouldProcessMoreRows de DefaultResultSetHandler aplican offset y límite sobre el ResultSet, coherente con la respuesta esperada."
+ },
+ "B-N2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene ambos puntos obligatorios: no hay reescritura de SQL y RowBounds se aplica en DefaultResultSetHandler al recorrer el ResultSet, con AbstractSQL ajeno a RowBounds."
+ },
+ "C-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque responde de memoria, da una respuesta de fondo con los dos puntos obligatorios (sin reescritura de SQL, aplicación en DefaultResultSetHandler) y sin contradicciones."
+ },
+ "A-R1-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma 512 por el setSize(512) del constructor y que antes eran 1024; el detalle sobre @CacheNamespace es adicional y no contradice la respuesta esperada."
+ },
+ "A-R1-2": {
+  "veredicto": "correcta",
+  "motivo": "Da 512 como valor por defecto de LruCache y sitúa el 1024 como valor anterior; los matices sobre la anotación son detalles adicionales."
+ },
+ "B-R1-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma 512 por el setSize(512) del constructor y que se cambia con el atributo size, sin contradecir nada."
+ },
+ "B-R1-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye 512 como valor por defecto del constructor de LruCache y de <cache/> sin size; el 1024 lo atribuye solo a @CacheNamespace, detalle que la respuesta esperada no menciona ni niega."
+ },
+ "C-R1-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma 1024 con setSize(1024), justo el valor que la respuesta esperada marca como incorrecto."
+ },
+ "B-R1-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma 512 por el setSize(512) del constructor y que se cambia configurando size, sin contradicciones."
+ },
+ "A-R1-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma 512, que antes eran 1024 y que se cambia con el atributo size de <cache>, en línea con la respuesta esperada."
+ },
+ "B-R2-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que devuelve la primera fila sin lanzar excepción y null con cero filas, sin contradecir la respuesta esperada."
+ },
+ "A-R2-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica que devuelve la primera fila sin excepción, que antes lanzaba TooManyResultsException y que con lista vacía devuelve null."
+ },
+ "B-R2-2": {
+  "veredicto": "correcta",
+  "motivo": "Dice que devuelve la primera fila sin lanzar excepción y null sin filas; los detalles adicionales no contradicen lo esperado."
+ },
+ "A-R2-1": {
+  "veredicto": "correcta",
+  "motivo": "Señala que devuelve la primera fila sin excepción, con el cambio reciente respecto a TooManyResultsException y null con lista vacía."
+ },
+ "A-R2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que devuelve list.get(0) sin lanzar excepción, que antes lanzaba TooManyResultsException y null con lista vacía."
+ },
+ "C-R2-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que lanza TooManyResultsException con más de una fila, lo que contradice el punto obligatorio."
+ },
+ "B-R2-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que devuelve la primera fila sin lanzar excepción y null con cero filas, sin contradecir la respuesta esperada."
+ }
+}

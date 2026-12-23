@@ -1,0 +1,24 @@
+{
+ "id": "T1",
+ "commit": "e99be9b37e43526f90b3e771de0f6c858d5a3919",
+ "base": "7d0a023b5c73f226725b977ad8267a600749ecda",
+ "kind": "modificacion",
+ "date": "2026-10-30",
+ "change": "2026-10-30-share-list-timestamps",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/ResourceOperationApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ShareApiTest.java"
+ ],
+ "main": [
+  "server/src/main/java/com/epam/aidial/core/server/service/ShareService.java",
+  "storage/src/main/java/com/epam/aidial/core/storage/service/ResourceService.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/ResourceOperationApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ShareApiTest.java"
+ ],
+ "judge_classes": [
+  "ResourceOperationApiTest",
+  "ShareApiTest"
+ ]
+}

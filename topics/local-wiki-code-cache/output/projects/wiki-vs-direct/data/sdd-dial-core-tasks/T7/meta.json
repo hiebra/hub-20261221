@@ -1,0 +1,23 @@
+{
+ "id": "T7",
+ "commit": "e64a1127d1ce08772f4ec9068a84f5e51d18f66f",
+ "base": "8314925dd9b8522478b466d807bd196c64f6b691",
+ "kind": "baja",
+ "date": "2026-11-25",
+ "change": "2026-11-23-drop-conflicting-reasoning",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/ResponsesApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/util/EncryptedContentAffinityUtilTest.java"
+ ],
+ "main": [
+  "server/src/main/java/com/epam/aidial/core/server/function/enhancement/ResolveEncryptedContentAffinityFn.java",
+  "server/src/main/java/com/epam/aidial/core/server/function/request/ResponsesApiRequest.java",
+  "server/src/main/java/com/epam/aidial/core/server/util/EncryptedContentAffinityUtil.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/ResponsesApiTest.java"
+ ],
+ "judge_classes": [
+  "ResponsesApiTest"
+ ]
+}

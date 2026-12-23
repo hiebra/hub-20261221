@@ -1,0 +1,30 @@
+{
+ "id": "T6",
+ "commit": "4a2aecb0df3bef36face11fe83d135dd409d5b4b",
+ "base": "6853320108993223030c8abd7d2239ef978a617a",
+ "kind": "alta",
+ "date": "2026-11-23",
+ "change": "2026-11-18-deployment-fields-selection",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/AliasApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/DeploymentApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/RouterApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/controller/DeploymentControllerTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/util/FieldSelectionTest.java"
+ ],
+ "main": [
+  "openapi-annotations/src/main/java/com/epam/aidial/core/openapi/annotations/OpenApiDescriptions.java",
+  "server/src/main/java/com/epam/aidial/core/server/controller/DeploymentController.java",
+  "server/src/main/java/com/epam/aidial/core/server/util/FieldSelection.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/AliasApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/DeploymentApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/RouterApiTest.java"
+ ],
+ "judge_classes": [
+  "AliasApiTest",
+  "DeploymentApiTest",
+  "RouterApiTest"
+ ]
+}

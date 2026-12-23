@@ -1,0 +1,28 @@
+{
+ "id": "T8",
+ "commit": "c325ead514f6f384035e897b8663e4fe08e1b2de",
+ "base": "f018c8eebdb535530415fd2ae5eecf6ceab4ff5a",
+ "kind": "modificacion",
+ "date": "2026-12-16",
+ "change": "2026-12-16-fix-complex-resource-file-timestamps",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/ProjectResourceApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/SkillPublicationApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/SkillResourceApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/service/resource/ComplexResourceServiceTest.java"
+ ],
+ "main": [
+  "server/src/main/java/com/epam/aidial/core/server/data/folder/FolderResourceMarker.java",
+  "server/src/main/java/com/epam/aidial/core/server/service/resource/ComplexResourceService.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/ProjectResourceApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/SkillPublicationApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/SkillResourceApiTest.java"
+ ],
+ "judge_classes": [
+  "ProjectResourceApiTest",
+  "SkillPublicationApiTest",
+  "SkillResourceApiTest"
+ ]
+}

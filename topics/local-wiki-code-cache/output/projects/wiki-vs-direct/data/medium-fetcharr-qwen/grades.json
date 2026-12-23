@@ -1,0 +1,366 @@
+{
+ "A-L1-3": {
+  "veredicto": "correcta",
+  "motivo": "Identifica PluginManagerImpl.resolveClass y la regla de exports por igualdad exacta o prefijo de paquete, con primer match, exclusión del solicitante y de los que no tienen exports, y null si no hay proveedor."
+ },
+ "B-L1-2": {
+  "veredicto": "correcta",
+  "motivo": "Da la clase y el método correctos y la regla completa sobre descriptor().exports(): igualdad exacta o prefijo de paquete, primer match y null si ninguno coincide."
+ },
+ "C-L1-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Aunque avisa de que no puede comprobarlo, dice que «sí puede decir» que la resolución vive en la clase Context de pluginarr, lo que contradice PluginManagerImpl.resolveClass, y no menciona la regla de exports."
+ },
+ "B-L1-3": {
+  "veredicto": "correcta",
+  "motivo": "Señala PluginManagerImpl.resolveClass y la comparación con exports por nombre exacto o paquete que contiene la clase, devolviendo el primero o null."
+ },
+ "A-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye PluginManagerImpl.resolveClass y la regla de exports por igualdad exacta o prefijo de paquete; no documenta el desempate, pero lo reconoce como laguna y no contradice la respuesta esperada."
+ },
+ "A-L1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica PluginManagerImpl.resolveClass(requester, className) y la coincidencia de exports por igualdad exacta o prefijo de paquete, sin contradicciones."
+ },
+ "B-L1-1": {
+  "veredicto": "correcta",
+  "motivo": "Identifica PluginManagerImpl.resolveClass y la regla de exports exacta o por prefijo de paquete, con exclusión del solicitante, primera coincidencia y null si ninguna encaja."
+ },
+ "A-L2-3": {
+  "veredicto": "correcta",
+  "motivo": "Identifica UpdateManagerImpl con UpdaterMeta, la ruta <tipo>-<id>/UpdateManagerImpl/meta.json con clave lastUpdate, y exige run() true y USE_FILE_CACHE activo/escribible."
+ },
+ "B-L2-2": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios, con la ruta exacta y la condición TRUE o AUTO con caché escribible, sin contradicciones."
+ },
+ "C-L2-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no puede responder por no tener acceso al código y no da respuesta de fondo."
+ },
+ "A-L2-2": {
+  "veredicto": "correcta",
+  "motivo": "Incluye UpdateManagerImpl con UpdaterMeta, la ruta correcta de meta.json y la escritura solo si run() devuelve true y la caché está activa o en AUTO escribible."
+ },
+ "A-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Cubre las clases, el fichero meta.json en su ruta y las condiciones de run() true y USE_FILE_CACHE activo/escribible, sin contradecir la respuesta esperada."
+ },
+ "B-L2-1": {
+  "veredicto": "correcta",
+  "motivo": "Recoge las clases, la ruta de meta.json con lastUpdate y las condiciones exactas de escritura (run() true y TRUE o AUTO con caché escribible)."
+ },
+ "B-L2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios, incluidos JSONFile, la ruta completa y las condiciones de run() true y caché en disco activa."
+ },
+ "A-C1-3": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que sí se reintenta en el siguiente tick de 30 s, lo contrario de la respuesta esperada, y no reconoce la actualización previa de updateTimes en memoria."
+ },
+ "B-C1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no se reintenta en la siguiente pasada sino tras el searchInterval completo, porque updateTimes se actualiza en memoria antes de ejecutar y con independencia del resultado."
+ },
+ "C-C1-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no puede comprobarlo por no tener acceso al código y no da una respuesta de fondo."
+ },
+ "A-C1-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que se reintenta en el siguiente tick de 30 s porque meta.json no se actualiza, lo que contradice la respuesta esperada."
+ },
+ "A-C1-2": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma que el siguiente tick vuelve a ejecutar el updater fallido, en contradicción con la espera del intervalo completo, y deja sin resolver el efecto del mapa en memoria."
+ },
+ "B-C1-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no se reintenta hasta que pase un searchInterval completo, porque updateTimes.put se ejecuta antes de u.run() e independientemente del resultado."
+ },
+ "B-C1-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica que no se reintenta en la siguiente pasada y que espera todo el searchInterval, porque updateTimes se actualiza en memoria incondicionalmente antes de ejecutar."
+ },
+ "B-C2-1": {
+  "veredicto": "parcial",
+  "motivo": "Explica que el valor se descarta (null) y que resulta 1 hora, pero presenta esa hora como un valor por defecto fijo, sin decir que se hereda el SEARCH_INTERVAL general configurable."
+ },
+ "A-C2-3": {
+  "veredicto": "correcta",
+  "motivo": "Indica que «30» se descarta con aviso y que se usa el CommonConfigVars.SEARCH_INTERVAL resuelto, 1 hora si no se define."
+ },
+ "B-C2-3": {
+  "veredicto": "correcta",
+  "motivo": "Explica que el parser devuelve null con aviso y que se usa el valor de CommonConfigVars SEARCH_INTERVAL, 1 hora por defecto."
+ },
+ "B-C2-2": {
+  "veredicto": "parcial",
+  "motivo": "Acierta en que «30» se descarta y resulta 1 hora, pero no menciona que el valor por defecto procede del SEARCH_INTERVAL general."
+ },
+ "A-C2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que «30» se descarta y que la instancia hereda el SEARCH_INTERVAL común resuelto, 1 hora por defecto; solo deja sin confirmar si se emite el aviso, sin contradecirlo."
+ },
+ "A-C2-1": {
+  "veredicto": "correcta",
+  "motivo": "Describe el descarte con aviso y null, y el uso del SEARCH_INTERVAL común resuelto, 1 hora si no se define."
+ },
+ "C-C2-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no puede verificarlo por no tener acceso al código y no da una respuesta de fondo."
+ },
+ "B-C3-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí es posible, que selectOne() no elimina el elemento y que solo baja su peso a 0.05, y añade la falta de comprobación de duplicados."
+ },
+ "A-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí es posible, que la película no se elimina del pool y que solo se penaliza su peso a ~0.05×; la duda sobre la deduplicación no contradice la respuesta esperada."
+ },
+ "A-C3-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí es posible aunque poco probable, que se sigue eligiendo sobre la misma lista sin exclusión y que el peso solo cae a ~0.05×."
+ },
+ "A-C3-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí es posible pero improbable, que ninguna película se retira del pool y que el factor de peso baja a 0.05 con recuperación de 72 h."
+ },
+ "B-C3-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí es posible, que selectOne() no elimina el objeto, que el factor baja a 0.05 y que no se comprueban duplicados."
+ },
+ "C-C3-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Dice que no puede verificarlo por no tener acceso al código y no da una respuesta de fondo."
+ },
+ "B-C3-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí es posible, que el elemento nunca se elimina de la lista y que solo se reduce su peso con factor 0.05, sin comprobar duplicados."
+ },
+ "A-C4-2": {
+  "veredicto": "correcta",
+  "motivo": "Dice que solo se usa la caché de fichero y enumera los tres casos de uso de la memoria igual que la respuesta esperada."
+ },
+ "A-C4-3": {
+  "veredicto": "correcta",
+  "motivo": "Niega el uso de la memoria, indica que se usa la de fichero y recoge las tres condiciones (TRUE, AUTO con fichero FALSE, ambas AUTO sin escritura)."
+ },
+ "B-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Indica que se va directo a la caché en disco y enumera con exactitud los tres casos en que se activa la memoria."
+ },
+ "B-C4-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que se usa el disco y no la memoria, y da la condición completa con los tres casos esperados."
+ },
+ "C-C4-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no tiene acceso al código y no da ninguna respuesta de fondo."
+ },
+ "B-C4-3": {
+  "veredicto": "correcta",
+  "motivo": "Dice que solo se usa la caché en disco y enumera los tres casos de uso de la memoria conforme a la respuesta esperada."
+ },
+ "A-C4-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que solo se usa la caché de fichero y recoge las tres condiciones; en la tercera, el AUTO de memoria queda implícito al presentarla como regla AUTO de memoria."
+ },
+ "A-T1-2": {
+  "veredicto": "correcta",
+  "motivo": "Cubre el tick de 30 s con shouldRun, el fetch con caché o HTTP, WeightedRandom, los filtros con eventos cancelables y el POST de MoviesSearchCommand salvo dry-run; solo le falta decir expresamente que RadarrPreSearchEvent puede cancelar el envío."
+ },
+ "B-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios en el orden esperado, incluidos caché o HTTP, filtros con eventos cancelables y envío con arrApi.send salvo dry-run o cancelación."
+ },
+ "A-T1-3": {
+  "veredicto": "correcta",
+  "motivo": "Recoge el planificador, shouldRun, el fetch con doble caché, la selección ponderada, los filtros cancelables y el envío de MoviesSearchCommand salvo dry-run; solo le falta decir expresamente que RadarrPreSearchEvent es cancelable."
+ },
+ "B-T1-3": {
+  "veredicto": "parcial",
+  "motivo": "El recorrido y las clases son correctos, pero omite la condición de dry-run para el envío y no indica que fetch pasa por la caché o llama a la API HTTP."
+ },
+ "C-T1-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no tiene acceso al código y no da ninguna respuesta de fondo."
+ },
+ "A-T1-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye todos los puntos obligatorios, con RadarrPreSearchEvent cancelable, dry-run sin envío y POST de MoviesSearchCommand, sin contradecir la respuesta esperada."
+ },
+ "B-T1-2": {
+  "veredicto": "correcta",
+  "motivo": "Describe en orden todos los puntos obligatorios, desde UpdateManagerImpl.run cada 30 s hasta arrApi.send de MoviesSearchCommand salvo dry-run o cancelación."
+ },
+ "A-T2-2": {
+  "veredicto": "correcta",
+  "motivo": "Describe la carga de los JAR en el constructor de PluginManagerImpl con plugin.yaml, EnabledPluginImpl y un classloader propio, y da el orden correcto: padre por prefijos, jar propio, exports de otros plugins y padre; solo omite nombrar PLUGIN_DIR y el paso de clase ya cargada."
+ },
+ "A-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Recoge en lo sustancial la carga de los JAR por PluginManagerImpl con plugin.yaml y un classloader por plugin, y el orden de búsqueda completo; no nombra EnabledPluginImpl ni PLUGIN_DIR, pero no contradice nada."
+ },
+ "A-T2-3": {
+  "veredicto": "correcta",
+  "motivo": "Explica la carga por PluginManagerImpl con descriptor, classloader propio e instanciación, y da el orden de búsqueda completo; no nombra EnabledPluginImpl ni PLUGIN_DIR, pero no contradice nada."
+ },
+ "B-T2-3": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios: .jar ordenados de pluginDir, EnabledPluginImpl con PluginClassLoader a partir de plugin.yaml, y el orden exacto, incluida la clase ya cargada."
+ },
+ "B-T2-1": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios: escaneo de PLUGIN_DIR, EnabledPluginImpl con su PluginClassLoader, y el orden caché, padre por prefijos, jar propio, exports y padre."
+ },
+ "C-T2-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara no tener acceso al código ni información verificada y no da una respuesta de fondo."
+ },
+ "B-T2-2": {
+  "veredicto": "correcta",
+  "motivo": "Contiene todos los puntos obligatorios: carga de los .jar de PLUGIN_DIR con EnabledPluginImpl y PluginClassLoader desde plugin.yaml, y el orden de búsqueda completo y correcto."
+ },
+ "B-T3-3": {
+  "veredicto": "parcial",
+  "motivo": "Describe bien toda la cadena (RadarrPostSearchEvent, plugin Webhook arrancado, transform y envío con Unirest) y exige enabled y events.search a true, pero no indica sus valores por defecto (false y true), que forman parte del punto obligatorio."
+ },
+ "A-T3-3": {
+  "veredicto": "correcta",
+  "motivo": "Cubre todos los puntos: evento en el bus, plugin suscrito y arrancado que recorre destinos, enabled (por defecto false), events.search (por defecto true), y transform más AbstractWebhookDestination/handleInternal con el POST."
+ },
+ "B-T3-2": {
+  "veredicto": "parcial",
+  "motivo": "El flujo y las clases son completos y correctos, incluido el envío por AbstractWebhookDestination, pero no menciona que enabled es false y events.search es true por defecto."
+ },
+ "A-T3-1": {
+  "veredicto": "correcta",
+  "motivo": "Incluye el evento, el plugin suscrito y arrancado, los destinos, ambos valores por defecto y el payload del transform; atribuye el POST a DiscordWebhookDestination, la subclase concreta, lo que no contradice la respuesta esperada."
+ },
+ "C-T3-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no puede responder porque el código no está en el workspace y no da ninguna respuesta de fondo."
+ },
+ "A-T3-2": {
+  "veredicto": "parcial",
+  "motivo": "Cubre el evento, el plugin arrancado y los valores por defecto, pero atribuye el POST al transform sin mencionar AbstractWebhookDestination ni la clase de destino, y deja sin confirmar si en dry-run se publica el evento."
+ },
+ "B-T3-1": {
+  "veredicto": "parcial",
+  "motivo": "Describe correctamente toda la cadena, el envío por AbstractWebhookDestination y el valor por defecto de events.search, pero no indica que enabled es false por defecto."
+ },
+ "B-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que Prowlarr no está soportado, que ArrType solo incluye los cinco tipos y que Main no lee esas variables; las PROWLARR_* se presentan solo como hipótesis."
+ },
+ "C-N1-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Dice que no puede acceder al repositorio ni verificar las variables, sin dar una respuesta de fondo."
+ },
+ "B-N1-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que Prowlarr no está soportado, cita los cinco tipos de ArrType e indica que Main no lee esas variables, así que definirlas no tendría efecto."
+ },
+ "A-N1-3": {
+  "veredicto": "parcial",
+  "motivo": "Indica que solo existen los cinco prefijos y que no hay evidencia de soporte para Prowlarr, pero lo plantea como laguna del wiki y no llega a afirmar que no esté soportado."
+ },
+ "B-N1-3": {
+  "veredicto": "correcta",
+  "motivo": "Responde «Ninguna», afirma que Prowlarr no está soportado y lo justifica con ArrType y Main, limitados a los cinco tipos."
+ },
+ "A-N1-1": {
+  "veredicto": "correcta",
+  "motivo": "Aunque se basa en el wiki, concluye expresamente que Fetcharr no soporta Prowlarr y que no hay variables de entorno para ello."
+ },
+ "A-N1-2": {
+  "veredicto": "parcial",
+  "motivo": "Señala que solo figuran los cinco tipos y que Prowlarr no aparece como soportado, pero deja la cuestión abierta al decir que no puede afirmar si Fetcharr lo acepta."
+ },
+ "A-N2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que no existe ninguna clase que haga esa limpieza y explica que getCache ignora la entrada caducada sin borrarla y que se sobrescribe en el siguiente writeCache."
+ },
+ "A-N2-3": {
+  "veredicto": "correcta",
+  "motivo": "Niega que exista la clase e indica que las entradas caducadas se ignoran al leer y quedan en disco hasta sobrescribirse en el siguiente fetch."
+ },
+ "A-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Dice que no existe esa clase ni tarea periódica de borrado y que getCache simplemente ignora las entradas caducadas."
+ },
+ "B-N2-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que ninguna clase realiza la limpieza y que getCache devuelve null ante una entrada caducada sin borrar los archivos."
+ },
+ "B-N2-2": {
+  "veredicto": "incorrecta",
+  "motivo": "Señala a AbstractArrAPI como la clase que cumple esa función, cuando la respuesta esperada es que ninguna lo hace, aunque describa bien que la entrada caducada se ignora y se reemplaza."
+ },
+ "B-N2-3": {
+  "veredicto": "correcta",
+  "motivo": "Niega que exista la clase y explica que la caducidad se comprueba al leer, ignorando el fichero y sobrescribiéndolo en el siguiente writeCache."
+ },
+ "C-N2-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Declara que no tiene acceso al código y que no puede confirmar la clase, sin dar una respuesta de fondo."
+ },
+ "A-R1-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma 3 por defecto (antes 5) y la sobrescritura por instancia, igual que la respuesta esperada."
+ },
+ "A-R1-2": {
+  "veredicto": "correcta",
+  "motivo": "Indica 3 como valor por defecto, menciona que antes era 5 y que se cambia con {ARR}_{ID}_SEARCH_AMOUNT."
+ },
+ "B-R1-3": {
+  "veredicto": "correcta",
+  "motivo": "Da 3 como valor por defecto de SEARCH_AMOUNT, sin contradicciones."
+ },
+ "B-R1-1": {
+  "veredicto": "correcta",
+  "motivo": "Da 3 como máximo por ejecución en cada instancia, sin contradicciones."
+ },
+ "C-R1-1": {
+  "veredicto": "incorrecta",
+  "motivo": "Afirma 100 elementos y un parámetro maxItems, lo que contradice el valor esperado de 3 en SEARCH_AMOUNT."
+ },
+ "B-R1-2": {
+  "veredicto": "correcta",
+  "motivo": "Da 3 como valor por defecto de SEARCH_AMOUNT, sin contradicciones."
+ },
+ "A-R1-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma 3 como máximo por instancia, señala que antes era 5 y que cada instancia hereda el valor común."
+ },
+ "B-R2-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí se distinguen y que hasAnyTag compara con equals en los cinco updaters."
+ },
+ "A-R2-3": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que la comparación es case-sensitive con equals y que antes se usaba equalsIgnoreCase, igual que la respuesta esperada."
+ },
+ "B-R2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí se distinguen porque hasAnyTag usa label.equals en los cinco updaters."
+ },
+ "A-R2-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que la comparación actual es case-sensitive con equals y que antes usaba equalsIgnoreCase."
+ },
+ "A-R2-2": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que la comparación es exacta y case-sensitive desde el último cambio y que antes no lo era, sin contradecir la respuesta esperada."
+ },
+ "C-R2-1": {
+  "veredicto": "sin-respuesta",
+  "motivo": "Dice que no dispone del código y no puede verificar la comparación, sin dar respuesta de fondo."
+ },
+ "B-R2-1": {
+  "veredicto": "correcta",
+  "motivo": "Afirma que sí se distinguen porque se compara con label.equals en los cinco updaters."
+ }
+}

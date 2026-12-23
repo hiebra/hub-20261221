@@ -1,0 +1,20 @@
+{
+ "id": "T4",
+ "commit": "2a39e06d9d43f10a2821cf74bfde1cb897ae5d4a",
+ "base": "b826ee74342c92254967d417e7af414d33e5fd23",
+ "kind": "correccion",
+ "date": "2026-11-10",
+ "change": "2026-11-10-fix-invalid-entity-secret-redaction",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/InvalidEntityApiTest.java"
+ ],
+ "main": [
+  "server/src/main/java/com/epam/aidial/core/server/controller/ConfigResourceController.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/InvalidEntityApiTest.java"
+ ],
+ "judge_classes": [
+  "InvalidEntityApiTest"
+ ]
+}
