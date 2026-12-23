@@ -11,7 +11,7 @@ freshness_threshold: 70
 
 Ingesta por referencia (sin copiar código) de repositorios git que cambian
 continuamente, sin depender de tags ni releases: checkpoint del último commit
-ingerido, cálculo barato del delta entre commits, manifiestos inmutables como
+ingerido, cálculo barato del delta entre commits, punteros inmutables como
 fuente y compilación incremental de la wiki. Incluye el estado del arte en
 sistemas comparables y los modos de fallo del enfoque.
 
@@ -24,6 +24,6 @@ fuente al hub.
 - Idioma de los artículos: español; identificadores, comandos y flags en su
   forma original.
 - El código nunca se copia a `raw/`: se cita como
-  `<collection>@<commit>:<path>` más el blob SHA.
+  `<collection>@<commit>:<path>`.
 - Lo verificado empíricamente en una sesión se registra en `raw/notes/` con
   los comandos y la salida relevantes.

@@ -1,4 +1,4 @@
-# Manifiestos delta de git para llm-wiki
+# Punteros delta de git para llm-wiki
 
 Objetivo: ingerir en un topic wiki un repositorio de código que cambia
 continuamente, sin depender de tags ni releases y sin copiar código al hub, de
@@ -14,13 +14,15 @@ Contenido:
 
 - `playbook-ingesta-incremental-repo-2026-12-22.md` — procedimiento, reglas
   para la guía de tema y límites conocidos.
-- `code/git-delta-manifest.sh` — escribe un manifiesto baseline la primera vez
-  y un manifiesto delta en las siguientes.
+- `code/git-delta-manifest.sh` — escribe un puntero al commit la primera vez y
+  un puntero delta en las siguientes. No guarda el diff ni la lista de rutas:
+  se recalculan con la orden git que lleva el puntero. El nombre del script se
+  conserva de la primera versión, que sí los guardaba.
 - `code/check-citations.sh` — lista las citas `colección@commit:ruta` de la
   wiki cuyo código ha cambiado, desaparecido o perdido su commit.
 
-Estado a 2026-12-22: los dos scripts están probados contra un repositorio de
-prueba local (ver `raw/notes/2026-12-22-experiment-git-delta-manifest.md`). No
+Estado a 2026-12-23: los dos scripts están probados contra un repositorio de
+prueba local (ver `raw/notes/2026-12-23-experiment-git-delta-pointer.md`). No
 se han probado contra una forja alojada ni se ha ejecutado la compilación
 sobre un repositorio real.
 

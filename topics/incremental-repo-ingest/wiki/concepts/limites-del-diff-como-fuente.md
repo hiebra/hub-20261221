@@ -10,7 +10,7 @@ sources:
   - raw/papers/2026-12-22-repoagent-incremental-doc-update.md
   - raw/repos/2026-12-22-sourcegraph-zoekt-delta-builds.md
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [documentation-drift, diff-comprehension, rename-detection, anti-entropy, failure-modes]
 aliases: [riesgos del diff incremental, modos de fallo, deriva de documentación]
 confidence: medium-high
@@ -28,7 +28,7 @@ Un estudio revisado por pares sobre generación de mensajes de commit midió, en
 
 Un diff entre el último commit ingerido y el actual abarca muchos commits, así que es el caso mezclado por construcción. Ningún estudio encontrado mide diffs grandes de varios ficheros.
 
-**Medida:** no dar hunks al modelo como fuente principal. Incluir los asuntos de los commits en el [[manifiesto-delta|manifiesto delta]] ([manifiesto delta](manifiesto-delta.md)) y leer el fichero actual.
+**Medida:** no dar hunks al modelo como fuente principal. Leer los asuntos de los commits con la orden que trae el [[puntero-delta|puntero delta]] ([puntero delta](puntero-delta.md)) y leer el fichero actual.
 
 ## 2. Líneas cambiadas no son artículos afectados
 
@@ -57,7 +57,6 @@ No hay medida publicada de cuánto se degrada la calidad por ronda incremental.
 - La API de comparación de GitHub recorta a 300 ficheros y 250 commits sin avisar; los ficheros binarios no traen parche.
 - Un clon superficial puede no tener el commit base.
 - Un force-push seguido de poda deja el commit base inexistente.
-- Rutas que contienen `|` o comillas invertidas romperían la tabla Markdown del manifiesto.
 
 **Medida:** git local sobre un clon blobless, validación del commit base y baseline nuevo como reserva, según [[checkpoint-ultimo-commit-ingerido|Checkpoint del último commit ingerido]] ([Checkpoint del último commit ingerido](checkpoint-ultimo-commit-ingerido.md)).
 
@@ -67,7 +66,7 @@ Los cambios de comportamiento que no tocan el fichero citado. Si un artículo de
 
 ## See Also
 
-- [[manifiesto-delta|Manifiesto delta]] ([Manifiesto delta](manifiesto-delta.md)) — por qué no incluye hunks
+- [[puntero-delta|Puntero delta]] ([Puntero delta](puntero-delta.md)) — por qué no incluye hunks
 - [[compilacion-incremental-por-delta|Compilación incremental por delta]] ([Compilación incremental por delta](compilacion-incremental-por-delta.md)) — reglas que aplican estas medidas
 - [[delta-barato-con-clon-blobless|Delta barato con clon blobless]] ([Delta barato con clon blobless](delta-barato-con-clon-blobless.md)) — límites de las API de comparación
 - [[sistemas-de-actualizacion-incremental|Sistemas de actualización incremental]] ([Sistemas de actualización incremental](../references/sistemas-de-actualizacion-incremental.md)) — cómo tratan otros los borrados y renombrados

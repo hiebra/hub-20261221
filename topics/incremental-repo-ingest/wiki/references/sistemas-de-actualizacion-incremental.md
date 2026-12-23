@@ -11,7 +11,7 @@ sources:
   - raw/repos/2026-12-22-nvk-llm-wiki-git-manifest-only.md
   - raw/notes/2026-12-22-research-leads-not-ingested.md
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [incremental-update, checkpoint, merkle-tree, prior-art, comparison]
 aliases: [estado del arte, comparación de sistemas incrementales]
 confidence: medium
@@ -42,7 +42,7 @@ summary: "Tabla comparativa de cómo ocho sistemas actualizan documentación, wi
 - **La propagación está acotada.** Nadie recalcula en cascada sin límite.
 - **Borrados y renombrados son el punto flojo.** Las opciones vistas: marcar y dejar decidir a una persona, redirigir, o tratar el renombrado como baja más alta.
 - **Todas tienen vuelta atrás a reconstrucción completa.**
-- **Ninguna guarda el diff como fuente.** Lo usan para elegir qué releer. El [[manifiesto-delta|manifiesto delta]] ([manifiesto delta](../concepts/manifiesto-delta.md)) de esta wiki sí lo guarda, porque en llm-wiki toda afirmación debe trazarse a una fuente raw.
+- **Ninguna guarda el diff como fuente.** Lo usan para elegir qué releer. El [[puntero-delta|puntero delta]] ([puntero delta](../concepts/puntero-delta.md)) de esta wiki tampoco: guarda como fuente el commit y la orden que lo recalcula, porque en llm-wiki toda afirmación debe trazarse a una fuente raw.
 
 ## Pistas no ingeridas como fuente propia
 

@@ -1,7 +1,7 @@
 ---
 title: "Wiki Hub"
 summary: "llm-wiki hub: registry of topic wikis with general, reusable knowledge."
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Wiki Hub
@@ -13,7 +13,7 @@ inside `topics/<slug>/`, registered in [wikis.json](wikis.json).
 
 | Wiki | Description | Sources | Articles | Last Updated |
 |------|-------------|---------|----------|--------------|
-| [incremental-repo-ingest](topics/incremental-repo-ingest/_index.md) | Ingesta por referencia de repositorios git cambiantes y compilación incremental a partir del diff entre commits | 19 | 8 | 2026-12-22 |
+| [incremental-repo-ingest](topics/incremental-repo-ingest/_index.md) | Ingesta por referencia de repositorios git cambiantes y compilación incremental a partir del diff entre commits | 20 | 8 | 2026-12-23 |
 
 ## Recent Activity
 

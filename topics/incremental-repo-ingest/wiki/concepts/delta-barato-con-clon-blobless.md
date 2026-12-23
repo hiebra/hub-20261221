@@ -8,7 +8,7 @@ sources:
   - raw/articles/2026-12-22-github-rest-compare-two-commits.md
   - raw/notes/2026-12-22-experiment-git-delta-manifest.md
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [partial-clone, blobless-clone, git-diff-tree, rename-detection, github-api]
 aliases: [clon sin blobs, blob:none, partial clone, diff sin contenido]
 confidence: high
@@ -70,7 +70,7 @@ Si el repositorio ya está clonado en la máquina, se usa tal cual y no hace fal
 
 ## See Also
 
-- [[manifiesto-delta|Manifiesto delta]] ([Manifiesto delta](manifiesto-delta.md)) — el formato en que se guarda la salida de `diff-tree`
+- [[puntero-delta|Puntero delta]] ([Puntero delta](puntero-delta.md)) — la fuente que lleva la orden, sin guardar su salida
 - [[checkpoint-ultimo-commit-ingerido|Checkpoint del último commit ingerido]] ([Checkpoint del último commit ingerido](checkpoint-ultimo-commit-ingerido.md)) — por qué un clon superficial rompe el commit base
 - [[manifiesto-git-por-referencia|Manifiesto git por referencia]] ([Manifiesto git por referencia](manifiesto-git-por-referencia.md)) — lectura bajo demanda de un fichero citado
 - [[limites-del-diff-como-fuente|Límites del diff como fuente]] ([Límites del diff como fuente](limites-del-diff-como-fuente.md)) — coste de no detectar renombrados inexactos

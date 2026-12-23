@@ -7,7 +7,7 @@ sources:
   - raw/articles/2026-12-22-github-docs-permalinks-and-unreachable-commits.md
   - raw/notes/2026-12-22-experiment-git-delta-manifest.md
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [manifest-only, blob-sha, citation-format, llm-wiki, swhid]
 aliases: [manifest-only, manifiesto de colección git, cita por referencia]
 confidence: high
@@ -29,7 +29,7 @@ Tres reglas del plugin condicionan cualquier diseño que se apoye en él:
 - **Inmutabilidad.** Una revisión posterior produce un manifiesto nuevo con fecha; el anterior no se edita nunca.
 - **Clon completo.** El modo exige un repositorio local o un clon completo, no `--depth 1`, para poder validar la revisión pedida.
 
-Hay dos huecos. El adaptador git está pensado para repositorios de documentos: por defecto solo considera `.md`, `.rst`, `.txt` y similares, y excluye scripts, así que para código hay que pasar `--include`. Y cada ejecución lista el árbol entero: no existe modo delta ni se guarda un "último commit ingerido". De eso se ocupa el [[manifiesto-delta|manifiesto delta]] ([manifiesto delta](manifiesto-delta.md)).
+Hay dos huecos. El adaptador git está pensado para repositorios de documentos: por defecto solo considera `.md`, `.rst`, `.txt` y similares, y excluye scripts, así que para código hay que pasar `--include`. Y cada ejecución lista el árbol entero: no existe modo delta ni se guarda un "último commit ingerido". De eso se ocupa el [[puntero-delta|puntero delta]] ([puntero delta](puntero-delta.md)).
 
 ## Por qué el blob SHA basta como identidad
 
@@ -47,7 +47,7 @@ La especificación SWHID formaliza la misma separación: `swh:1:cnt:<hash>` es i
 
 ## Verificar una cita sin tener el código
 
-En el experimento de esta wiki, `git rev-parse <commit>:<ruta>` sobre un clon sin blobs devolvió exactamente el SHA anotado en la fila del manifiesto. Las tres operaciones útiles son:
+En el experimento de esta wiki, `git rev-parse <commit>:<ruta>` sobre un clon sin blobs devolvió exactamente el SHA anotado en el manifiesto. Como ese SHA se obtiene del commit, el [[puntero-delta|puntero delta]] ([puntero delta](puntero-delta.md)) prescinde de la tabla. Las tres operaciones útiles son:
 
 - `git rev-parse <commit>:<ruta>` devuelve el blob SHA y solo lee árboles.
 - `git show <commit>:<ruta>` devuelve el contenido; en un clon sin blobs descarga ese único blob.
@@ -59,7 +59,7 @@ La cita deja de resolverse si el commit desaparece. GitHub afirma que normalment
 
 ## See Also
 
-- [[manifiesto-delta|Manifiesto delta]] ([Manifiesto delta](manifiesto-delta.md)) — extiende este formato para registrar solo lo que cambió entre dos commits
+- [[puntero-delta|Puntero delta]] ([Puntero delta](puntero-delta.md)) — versión mínima usada aquí: fija el commit y no guarda el listado
 - [[delta-barato-con-clon-blobless|Delta barato con clon blobless]] ([Delta barato con clon blobless](delta-barato-con-clon-blobless.md)) — cómo tener el repositorio accesible sin descargar su contenido
 - [[ingesta-incremental-de-repos-git|Ingesta incremental de repos git]] ([Ingesta incremental de repos git](../topics/ingesta-incremental-de-repos-git.md)) — el procedimiento completo
 

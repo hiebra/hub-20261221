@@ -4,13 +4,14 @@ type: report
 sources:
   - wiki/topics/ingesta-incremental-de-repos-git.md
   - wiki/concepts/manifiesto-git-por-referencia.md
-  - wiki/concepts/manifiesto-delta.md
+  - wiki/concepts/puntero-delta.md
   - wiki/concepts/checkpoint-ultimo-commit-ingerido.md
   - wiki/concepts/delta-barato-con-clon-blobless.md
   - wiki/concepts/compilacion-incremental-por-delta.md
   - wiki/concepts/limites-del-diff-como-fuente.md
   - wiki/references/sistemas-de-actualizacion-incremental.md
 generated: 2026-12-22
+updated: 2026-12-23
 project: git-delta-manifest
 ---
 
@@ -27,12 +28,11 @@ una fuente nueva. Con el mínimo esfuerzo y sin copiar, solo por referencia.
 
 Se puede, con lo que el plugin ya trae más un script pequeño:
 
-1. La primera vez se escribe un **manifiesto baseline**: commit fijado y tabla
-   ruta → blob SHA. Es lo que hace `ingest-collection --manifest-only`.
-2. Cada vez siguiente se escribe un **manifiesto delta**: solo las rutas que
-   cambiaron desde el manifiesto anterior, con sus blob SHA y los asuntos de
-   los commits. Esa es la "nueva fuente".
-3. El **último commit ingerido** es el `revision` del manifiesto más reciente.
+1. La primera vez se escribe un **puntero baseline**: el commit fijado.
+2. Cada vez siguiente se escribe un **puntero delta**: el commit
+   nuevo y la orden git que lista lo que cambió desde el puntero anterior. Esa
+   es la "nueva fuente". El diff no se guarda: se recalcula.
+3. El **último commit ingerido** es el `revision` del puntero más reciente.
    No hay fichero de estado.
 4. Se compila con `/wiki:compile --source <delta>`. El delta dice qué artículos
    revisar; lo que se escribe sale de leer el fichero en el commit actual.
@@ -44,18 +44,18 @@ y no gasta tokens.
 
 **¿Dónde guardar el último commit ingerido?** En el estado propio del
 consumidor, como SHA completo, y avanzarlo solo cuando la ejecución termina
-bien. Aquí vive en el frontmatter del último manifiesto. Antes de usarlo se
+bien. Aquí vive en el frontmatter del último puntero. Antes de usarlo se
 comprueba que existe (`git cat-file -e`) y si es ancestro del actual
 (`git merge-base --is-ancestor`).
 
 **¿Cuál es el delta más barato?**
-`git diff-tree -r -M100% --no-commit-id --no-abbrev <base> <actual>`. Da
-estado y los dos blob SHA por ruta leyendo solo árboles. En un clon
+`git diff --name-status -M100% <base> <actual>`. Da estado y ruta leyendo solo
+árboles. En un clon
 `--filter=blob:none` no descarga nada; lo confirman las pruebas de git y el
 experimento de esta wiki.
 
-**¿Cómo citar sin copiar?** `colección@commit:ruta`, respaldado por la fila
-del manifiesto con el blob SHA. Se verifica con `git rev-parse commit:ruta`.
+**¿Cómo citar sin copiar?** `colección@commit:ruta`. Se lee con
+`git show commit:ruta`.
 
 **¿Cómo lo hacen otros?** Guardan un SHA y usan `git diff --name-status` para
 elegir qué releer, o comparan hashes de contenido. Todos mantienen un mapa
@@ -93,9 +93,18 @@ Con solo la URL, el script crea un espejo sin blobs en
 bash code/git-delta-manifest.sh "$HUB/topics/TEMA" COL https://github.com/owner/repo
 ```
 
-Se pueden añadir filtros de ruta al final con la sintaxis de pathspec de git,
-por ejemplo `'src/' '*.md' ':!src/vendor/'`.
-El script imprime la ruta del manifiesto creado en `raw/repos/`.
+Para limitar la ingesta a directorios o ficheros concretos, se añaden al final,
+después de la referencia:
+
+```bash
+bash code/git-delta-manifest.sh "$HUB/topics/TEMA" COL ../mi-proyecto origin/main src/core/ docs/api.md ':!src/core/gen/'
+```
+
+El filtro queda guardado en el puntero: en las siguientes ejecuciones no hay
+que repetirlo. Pasar otro distinto crea un baseline nuevo, y `.` vuelve al
+repositorio entero.
+
+El script imprime la ruta del puntero creado en `raw/repos/`.
 
 Después, la primera compilación normal: `/wiki:compile --wiki TEMA`. Aquí sí
 hay que leer código, tanto como artículos se quieran escribir.
@@ -106,15 +115,19 @@ La misma orden. Hay tres resultados posibles:
 
 | Resultado | Significado |
 |---|---|
-| no imprime nada | no hay commits nuevos |
+| no imprime nada | no hay cambios en las rutas elegidas |
 | imprime un `…-NNNN-<sha>.md` con `manifest_kind: delta` | hay cambios; es la fuente nueva |
-| imprime un manifiesto `baseline` con nota `rebaseline` | el commit base ya no existe |
+| imprime un puntero `baseline` con nota `rebaseline` | el commit base ya no existe, o cambió el filtro de rutas |
 
 ### 3. Compilar el delta
 
 ```text
 /wiki:compile --source raw/repos/<el-delta>.md --wiki TEMA
 ```
+
+El compilador ejecuta las órdenes git que trae el puntero, así que necesita
+acceso al checkout o al espejo. `/wiki:compile` no trae git preaprobado: puede
+pedir permiso la primera vez.
 
 Conviene usar `--source` siempre. La compilación incremental por defecto
 compara fechas con resolución de un día y puede saltarse un delta ingerido el
@@ -130,29 +143,37 @@ entero antes de planificar.
 
 - El código de COL no se copia a raw/. Se cita en el cuerpo de los artículos
   como `COL@<commit completo>:<ruta>` y se lee con `git show <commit>:<ruta>`.
-- Los manifiestos de raw/repos/ con `manifest_kind: delta` listan las rutas que
-  cambiaron entre `base_revision` y `revision`.
+- El repositorio de COL está en <ruta del checkout o del espejo>.
+- Los punteros de raw/repos/ no listan rutas: llevan la orden git que las lista.
+  Ejecutarla en el repositorio. La base de un delta es el `revision` del puntero
+  que indica `supersedes`.
 
 ## Compile Guidance
 
-Al compilar un manifiesto delta:
+Al compilar un puntero delta:
 
-- Para cada fila, buscar los artículos que citan esa ruta
+- Ejecutar sus órdenes `git diff --name-status` y `git log`.
+- Para cada ruta, buscar los artículos que citan esa ruta
   (`grep -rl "COL@[0-9a-f]*:<ruta>" wiki/`). Los demás artículos no se tocan.
-- Fila M: leer el fichero en `revision`, revisar las afirmaciones y cambiar el
-  commit de la cita. Usar `git diff <base_revision> <revision> -- <ruta>` solo
+- Estado M: leer el fichero en `revision`, revisar las afirmaciones y cambiar el
+  commit de la cita. Usar `git diff <base> <revision> -- <ruta>` solo
   para orientarse; lo que se escribe sale del fichero actual.
-- Fila R: actualizar ruta y commit en las citas. Si el blob SHA es el mismo,
-  no releer.
-- Fila D: retirar o marcar las afirmaciones. Si un artículo se queda sin citas
+- Estado R100: actualizar ruta y commit en las citas; no releer.
+- Estado D: retirar o marcar las afirmaciones. Si un artículo se queda sin citas
   de código, señalarlo para revisión humana; no borrarlo.
-- Fila A: añadirla a un artículo existente del mismo módulo si encaja, o
+- Estado A: añadirla a un artículo existente del mismo módulo si encaja, o
   proponer uno nuevo; si no, solo anotarla. Una D y una A en el mismo
   directorio pueden ser un renombrado con edición.
-- Añadir el manifiesto delta a `sources:` de cada artículo modificado.
+- Añadir el puntero a `sources:` de cada artículo modificado.
 - Anotar cada delta en wiki/references/COL-historial-de-cambios.md, con el
   rango de commits y una línea por cambio relevante, citando el delta en
   `sources:`.
+
+Al compilar un puntero baseline que tiene `supersedes`:
+
+- No reescribir la wiki. Listar sus rutas y comparar con las citas: tratar como
+  A las rutas sin citar, como M las citas cuyo fichero cambió y como D las que
+  ya no están en la lista.
 ```
 
 ### 5. Comprobación de citas
@@ -168,10 +189,10 @@ fichero.
 
 ### 6. Mantenimiento ocasional
 
-- **Baseline nuevo** cada cierto número de deltas o al cambiar los filtros de
-  ruta: `BASELINE=1 bash code/git-delta-manifest.sh …`.
+- **Baseline nuevo** cada cierto número de deltas (al cambiar los filtros de
+  ruta es automático): `BASELINE=1 bash code/git-delta-manifest.sh …`.
 - **`/wiki:lint`** tras compilar. Lint no avisa de un delta sin compilar,
-  porque exime a los manifiestos de la cobertura; el artículo de historial de
+  porque exime a los punteros de la cobertura; el artículo de historial de
   cambios cumple esa función.
 
 ## Si no se quiere usar el script
@@ -188,7 +209,7 @@ el tamaño del repositorio y no hay renombrados ni contexto de commits.
   fusiona, la siguiente sesión parte del checkpoint anterior y el delta sale
   más grande, sin pérdida.
 - Conviene fusionar la rama de cada sesión antes de la siguiente puesta al
-  día. Si dos ramas sin fusionar crean manifiestos con el mismo `seq`, el
+  día. Si dos ramas sin fusionar crean punteros con el mismo `seq`, el
   orden entre ellos queda ambiguo.
 - Con un checkout local, pasar `origin/main` como referencia y no `HEAD`,
   que en una sesión apunta a la rama de trabajo. Con una URL, el valor por
@@ -205,12 +226,11 @@ el tamaño del repositorio y no hay renombrados ni contexto de commits.
   resultado es un baseline nuevo.
 - Los renombrados con edición aparecen como borrado más alta.
 - Un cambio de comportamiento en código que un artículo no cita no marca nada.
-- Las rutas con `|` o comillas invertidas romperían la tabla del manifiesto.
 - Submódulos, LFS y repositorios SHA-256 no se han probado.
 
 ## Tesis que se podrían comprobar
 
-1. Compilar desde un manifiesto delta más la lectura del fichero actual
+1. Compilar desde un puntero delta más la lectura del fichero actual
    produce artículos tan correctos como una recompilación completa con menos
    de una quinta parte de los tokens.
 2. Las citas `colección@commit:ruta` bastan como índice inverso: señalan al

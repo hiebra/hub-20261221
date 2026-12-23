@@ -7,19 +7,20 @@ sources:
   - raw/repos/2026-12-22-git-wiki-skill-last-commit.md
   - raw/papers/2026-12-22-ou-lapata-hierarchical-merging.md
   - raw/articles/2026-12-22-karpathy-llm-wiki-gist.md
+  - raw/notes/2026-12-23-experiment-git-delta-pointer.md
   - raw/notes/2026-12-22-experiment-git-delta-manifest.md
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 tags: [incremental-compile, llm-wiki, propagation, re-grounding, topic-guide]
 aliases: [compile incremental, compilación dirigida por diff]
 confidence: medium
 volatility: warm
-summary: "Cómo compilar en llm-wiki a partir de un manifiesto delta: el delta selecciona qué artículos revisar, las citas colección@commit:ruta hacen de índice inverso, y cada artículo afectado se reescribe leyendo el fichero actual, no el diff. Las reglas se dan al compilador en la guía de tema, sin modificar el plugin. El paso de compilación no se ha probado sobre un repositorio real."
+summary: "Cómo compilar en llm-wiki a partir de un puntero delta: el delta selecciona qué artículos revisar, las citas colección@commit:ruta hacen de índice inverso, y cada artículo afectado se reescribe leyendo el fichero actual, no el diff. Las reglas se dan al compilador en la guía de tema, sin modificar el plugin. El paso de compilación no se ha probado sobre un repositorio real."
 ---
 
 # Compilación incremental por delta
 
-> Una vez que el diff es una fuente raw, la compilación incremental de llm-wiki la recoge como cualquier otra. Lo que hay que decidir es qué hace el compilador con ella. La respuesta que mejor sostienen las fuentes: el delta dice dónde mirar, y lo que se escribe sale de leer el código actual.
+> Una vez que el avance del repositorio es una fuente raw, la compilación incremental de llm-wiki la recoge como cualquier otra. Lo que hay que decidir es qué hace el compilador con ella. La respuesta que mejor sostienen las fuentes: el delta dice dónde mirar, y lo que se escribe sale de leer el código actual.
 
 ## Lo que el plugin ya hace
 
@@ -27,7 +28,7 @@ summary: "Cómo compilar en llm-wiki a partir de un manifiesto delta: el delta s
 - Antes de planificar lee entera la guía de tema (`schema.md`). Sus secciones `Source Conventions` y `Compile Guidance` son entrada de planificación propia del tema.
 - Los artículos existentes se editan por secciones, no se reescriben enteros, y la fuente nueva se añade a `sources:`.
 
-Por eso no hay que tocar el plugin: basta con escribir en la guía de tema cómo se procesa un manifiesto delta.
+Por eso no hay que tocar el plugin: basta con escribir en la guía de tema cómo se procesa un puntero delta.
 
 ## El delta selecciona, el código actual manda
 
@@ -48,21 +49,23 @@ grep -rl "<colección>@[0-9a-f]*:<ruta>" wiki/
 
 El script `check-citations.sh` del proyecto hace esa búsqueda para todas las citas y clasifica cada una comparando blob SHA: `current`, `stale`, `gone` o `lost`.
 
-## Reglas por tipo de fila
+## Reglas por tipo de cambio
 
-| Fila | Qué hace el compilador |
+El compilador ejecuta la orden `git diff --name-status` que trae el puntero y procesa cada línea:
+
+| Estado | Qué hace el compilador |
 |---|---|
 | `M` | localiza los artículos que citan la ruta, lee el fichero actual, revisa las afirmaciones y cambia el commit de la cita |
-| `R` | actualiza ruta y commit en las citas; si el blob SHA no cambió, no relee nada |
+| `R100` | actualiza ruta y commit en las citas; el contenido es idéntico, no relee nada |
 | `D` | retira o marca las afirmaciones; si el artículo se queda sin citas de código, lo señala para revisión humana en lugar de borrarlo |
 | `A` | decide si encaja en un artículo existente del mismo módulo o merece uno nuevo; si no, solo lo anota |
 
-Una fila `D` junto a una `A` en el mismo directorio puede ser un renombrado con edición, que el delta no empareja.
+Una línea `D` junto a una `A` en el mismo directorio puede ser un renombrado con edición, que el delta no empareja.
 
 Dos reglas más:
 
 - Los artículos que no citan ninguna ruta cambiada no se tocan.
-- Cada delta se anota en un artículo de referencia de historial de cambios que lo cita en `sources:`. Así todo delta tiene dueño, cosa que lint no vigila porque exime a los manifiestos de la cobertura.
+- Cada delta se anota en un artículo de referencia de historial de cambios que lo cita en `sources:`. Así todo delta tiene dueño, cosa que lint no vigila porque exime a los punteros de la cobertura.
 
 ## Hasta dónde propagar
 
@@ -78,7 +81,7 @@ El prototipo cubre la ingesta y la comprobación de citas. La compilación guiad
 
 ## See Also
 
-- [[manifiesto-delta|Manifiesto delta]] ([Manifiesto delta](manifiesto-delta.md)) — la fuente que dispara esta compilación
+- [[puntero-delta|Puntero delta]] ([Puntero delta](puntero-delta.md)) — la fuente que dispara esta compilación
 - [[limites-del-diff-como-fuente|Límites del diff como fuente]] ([Límites del diff como fuente](limites-del-diff-como-fuente.md)) — por qué hace falta releer y reconciliar
 - [[sistemas-de-actualizacion-incremental|Sistemas de actualización incremental]] ([Sistemas de actualización incremental](../references/sistemas-de-actualizacion-incremental.md)) — reglas de propagación de otras herramientas
 - [[ingesta-incremental-de-repos-git|Ingesta incremental de repos git]] ([Ingesta incremental de repos git](../topics/ingesta-incremental-de-repos-git.md)) — el procedimiento completo
@@ -91,3 +94,4 @@ El prototipo cubre la ingesta y la comprobación de citas. La compilación guiad
 - [Ou y Lapata; GraphRAG 1.0](../../raw/papers/2026-12-22-ou-lapata-hierarchical-merging.md) — la fusión recursiva amplifica errores; volver a la fuente los reduce
 - [LLM Wiki de Karpathy](../../raw/articles/2026-12-22-karpathy-llm-wiki-gist.md) — propagación guiada por el índice y lint periódico
 - [Experimento](../../raw/notes/2026-12-22-experiment-git-delta-manifest.md) — prueba de `check-citations.sh`
+- [Experimento con punteros](../../raw/notes/2026-12-23-experiment-git-delta-pointer.md) — las órdenes del puntero y la falta de git entre las herramientas preaprobadas de compile
