@@ -3,6 +3,7 @@
 set -uo pipefail
 t=$1 c=$2 r=$3; H=$(cd "$(dirname "$0")" && pwd); run=$X/runs/$t-$c-$r
 [ -e "$run/done" ] && exit 0
+"$H/allowance.sh" || { echo "$t $c $r not started: OpenCode Go allowance"; exit 75; }
 rm -rf "$run"; mkdir -p "$run/proj"
 base=$(python3 -I -c "import json,sys;print(json.load(open(sys.argv[1]))['base'])" "$X/tasks/$t/meta.json")
 git -C "$UP" archive "$base" | tar x -C "$run/proj"; python3 -I "$H/prep.py" "$run/proj"

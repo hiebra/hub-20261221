@@ -5,6 +5,7 @@ G=$(realpath "$C/../../../git-delta-manifest/code/git-delta-manifest.sh" 2>/dev/
 D="config/src/main credentials/src/main storage/src/main server/src/main aidial-core-plugin-api/src/main"
 for t in "$@"; do
   run=$X/wikibuild/$t; mkdir -p "$run" "$X/wikis"; [ -d "$X/wikis/$t" ] && continue
+  "$C/allowance.sh" || { echo "$t not started: OpenCode Go allowance"; exit 75; }
   prev=$X/wikibuild/tree
   if [ ! -d "$prev" ]; then git clone -q -b "base-$t" --single-branch "$X/wikirepo" "$prev"; git -C "$prev" remote remove origin; git -C "$prev" checkout -q -B main
     SRC_DIRS="$D" bash "$C/../setup-wiki.sh" "$prev" dial-core "AI DIAL Core" main > "$run/setup.log" 2>&1 || exit 1
