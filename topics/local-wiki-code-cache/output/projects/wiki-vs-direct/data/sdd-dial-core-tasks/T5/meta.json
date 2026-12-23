@@ -1,0 +1,33 @@
+{
+ "id": "T5",
+ "commit": "34f667173f1b81cf9dcde17e3968b3f983e9c2b8",
+ "base": "dc838108291851868982681954316e86879096d8",
+ "kind": "alta",
+ "date": "2026-11-13",
+ "change": "2026-11-12-model-provider-lifecycle-fields",
+ "tests": [
+  "server/src/test/java/com/epam/aidial/core/server/AliasApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ListingTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ModelWriteApiTest.java",
+  "server/src/test/resources/aidial.config.json",
+  "server/src/test/resources/dial-config/aliases.json"
+ ],
+ "main": [
+  "config/src/main/java/com/epam/aidial/core/config/Model.java",
+  "server/src/main/java/com/epam/aidial/core/server/alias/AliasPasses.java",
+  "server/src/main/java/com/epam/aidial/core/server/controller/ModelController.java",
+  "server/src/main/java/com/epam/aidial/core/server/data/ModelData.java"
+ ],
+ "judge_files": [
+  "server/src/test/java/com/epam/aidial/core/server/AliasApiTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ListingTest.java",
+  "server/src/test/java/com/epam/aidial/core/server/ModelWriteApiTest.java",
+  "server/src/test/resources/aidial.config.json",
+  "server/src/test/resources/dial-config/aliases.json"
+ ],
+ "judge_classes": [
+  "AliasApiTest",
+  "ListingTest",
+  "ModelWriteApiTest"
+ ]
+}
