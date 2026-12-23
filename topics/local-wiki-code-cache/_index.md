@@ -1,18 +1,18 @@
 ---
 title: "Wiki local como caché del código de un proyecto"
 summary: "Si una wiki local de llm-wiki, cuyo raw referencia el código fuente y está al día con el último commit, facilita el trabajo de un LLM sobre ese proyecto, y cómo comprobarlo."
-updated: 2026-12-22
+updated: 2026-12-23
 ---
 
 # Wiki local como caché del código de un proyecto
 
 > Si una wiki local de llm-wiki, cuyo raw referencia el código fuente y está al día con el último commit, facilita el trabajo de un LLM sobre ese proyecto, y cómo comprobarlo.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Statistics
 
-- Sources: 2 raw documents
+- Sources: 3 raw documents
 - Articles: 1 compiled wiki article
 - Outputs: 1 generated artifacts
 - Last compiled: never
@@ -29,12 +29,14 @@ Last updated: 2026-12-22
 
 ## Start Here
 
-- [Tesis: wiki local como caché del código](wiki/theses/wiki-local-como-cache-del-codigo.md) — en investigación; hechos los tamaños low y medium
+- [Tesis: wiki local como caché del código](wiki/theses/wiki-local-como-cache-del-codigo.md) — en investigación; hechos los tamaños low y medium (dos veces)
 - [Experimento low: HikariCP](raw/notes/2026-12-22-experimento-low-hikaricp.md) — condiciones y resultados
 - [Experimento medium: mybatis-3](raw/notes/2026-12-22-experimento-medium-mybatis.md) — condiciones, resultados y comparación con low
+- [Experimento medium con proyecto desconocido: fetcharr](raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md) — OpenCode Go y qwen3.8-flash
 
 ## Recent Changes
 
 - 2026-12-22: Topic creado y tesis formulada con su protocolo de prueba.
 - 2026-12-22: Experimento low (HikariCP) ejecutado; proyecto `wiki-vs-direct` con scripts y datos.
 - 2026-12-22: Experimento medium (mybatis-3) ejecutado.
+- 2026-12-23: Medium repetido con un proyecto desconocido (fetcharr), OpenCode Go y qwen3.8-flash.

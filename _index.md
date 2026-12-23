@@ -14,7 +14,7 @@ inside `topics/<slug>/`, registered in [wikis.json](wikis.json).
 | Wiki | Description | Sources | Articles | Last Updated |
 |------|-------------|---------|----------|--------------|
 | [incremental-repo-ingest](topics/incremental-repo-ingest/_index.md) | Ingesta por referencia de repositorios git cambiantes y compilación incremental a partir del diff entre commits | 19 | 8 | 2026-12-22 |
-| [local-wiki-code-cache](topics/local-wiki-code-cache/_index.md) | Si una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código, y cómo comprobarlo | 2 | 1 | 2026-12-22 |
+| [local-wiki-code-cache](topics/local-wiki-code-cache/_index.md) | Si una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código, y cómo comprobarlo | 3 | 1 | 2026-12-23 |
 
 ## Recent Activity
 

@@ -19,3 +19,7 @@
 ## [2026-12-22] thesis | evidence from the medium-size run added; verdict still pending (high, xhigh not run)
 
 ## [2026-12-22] lint | local command: 0 critical, 0 warnings, 0 suggestions, 2 auto-fixed
+## [2026-12-23] ingest | raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md (experiment run, medium size, unknown project)
+## [2026-12-23] thesis | evidence from the fetcharr run added; verdict still pending (high, xhigh not run)
+
+## [2026-12-23] lint | local command: 0 critical, 0 warnings, 0 suggestions, 2 auto-fixed

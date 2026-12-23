@@ -5,9 +5,11 @@
 
 One headless grader turn per question. The answers of all conditions are
 shuffled and labelled R1..Rn; the grader sees the question, the expected
-answer, the required points and the answers, never the condition.
+answer, the required points and the answers, never the condition. MODEL picks
+the grader (see ask.sh).
 """
 import json, sys, os, random, subprocess, re
+from concurrent.futures import ThreadPoolExecutor
 qfile, exp = sys.argv[1], sys.argv[2]
 here = os.path.dirname(os.path.abspath(__file__))
 questions = json.load(open(qfile)); answers = json.load(open(f'{exp}/answers.json'))
@@ -22,6 +24,7 @@ Veredictos:
 - "sin-respuesta": dice que no puede responder, que no encuentra la información o que su fuente no lo cubre, sin dar una respuesta de fondo.
 
 Los detalles adicionales que la respuesta esperada no menciona no penalizan, salvo que la contradigan. Responde únicamente con un objeto JSON: {"R1": {"veredicto": "...", "motivo": "una frase"}, ...}"""
+jobs = []
 for q in questions:
     keys = [k for k in answers if k.split('-')[1] == q['id']]
     random.shuffle(keys)
@@ -30,9 +33,21 @@ for q in questions:
             + '\n'.join('- ' + r for r in q['required']) + '\n\n## Respuestas\n'
             + '\n\n'.join(f'### {l}\n{answers[k]}' for l, k in labels.items()))
     out = f"{exp}/grading/{q['id']}.jsonl"
-    if not os.path.exists(out) or '"type":"result"' not in open(out).read():
+    jobs.append((q, labels, out, body))
+
+def result(out):
+    if not os.path.exists(out): return None
+    r = [json.loads(l) for l in open(out) if l.startswith('{') and '"type":"result"' in l]
+    return r[-1]['result'] if r and not r[-1].get('is_error') else None
+
+def grade(job):
+    q, labels, out, body = job
+    if result(out) is None:
         subprocess.run([f'{here}/ask.sh', f'{exp}/c/empty', out, 'Read', body])
-    res = [json.loads(l) for l in open(out) if l.startswith('{') and '"type":"result"' in l][-1]['result']
+    return job, result(out)
+
+for (q, labels, out, _), res in ThreadPoolExecutor(4).map(grade, jobs):
+    if res is None: raise SystemExit(f"{q['id']}: the grader turn failed, see {out}")
     verdicts = json.loads(re.search(r'\{.*\}', res, re.S).group(0))
     for l, k in labels.items():
         grades[k] = verdicts[l]

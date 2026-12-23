@@ -3,17 +3,18 @@ title: "Thesis: una wiki local al día con el último commit facilita el trabajo
 type: thesis
 status: investigating
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 verdict: pending
 core_claim: "En un proyecto de código, una wiki local cuyo raw referencia el src y está al día con el último commit permite que un LLM responda sobre el proyecto mejor, o igual de bien con menos coste, usando /wiki:query que el mismo LLM sin acceso a .wiki/."
 key_variables: [acceso-a-la-wiki, wiki-al-dia-con-head, raw-que-referencia-src, acierto, coste-por-pregunta, tipo-de-pregunta]
 falsification: "Sobre la misma batería de preguntas, el mismo LLM con /wiki:query no supera en acierto ni en coste al LLM sin .wiki/, o acierta menos."
 tags: [llm-wiki, wiki-local, cache, agentes-de-codigo, experimento, wiki-query]
-summary: "Tesis del usuario: la wiki es una caché inteligente de raw y, con el raw referenciando el src y al día con el último commit, una wiki local facilita el trabajo de un LLM sobre un proyecto de código. Formulada con su protocolo de prueba (/wiki:query frente a preguntas directas sin .wiki/); sin investigar todavía."
+summary: "Tesis del usuario: la wiki es una caché inteligente de raw y, con el raw referenciando el src y al día con el último commit, una wiki local facilita el trabajo de un LLM sobre un proyecto de código. Formulada con su protocolo de prueba (/wiki:query frente a preguntas directas sin .wiki/); tres ejecuciones hechas, sin veredicto."
 volatility: warm
 sources:
   - raw/notes/2026-12-22-experimento-low-hikaricp.md
   - raw/notes/2026-12-22-experimento-medium-mybatis.md
+  - raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md
 ---
 
 # Thesis: una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código
@@ -90,11 +91,14 @@ Tipo de evidencia previsto: un experimento propio con el protocolo de arriba. La
 - **Experimento low (HikariCP, 9 708 líneas), acierto.** Con `/wiki:query`, 39 de 39 respuestas correctas; sin `.wiki/`, 36 de 39. Los tres fallos sin wiki son una misma pregunta que el modelo respondió de memoria sin leer el código. Fuerza: débil (un proyecto, una pregunta decide la diferencia). [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
 - **Experimento low, P4.** Tras un commit de cambio y la compilación del manifiesto delta, las 6 respuestas con wiki dieron el comportamiento nuevo. Fuerza: moderada para este tamaño. [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
 - **Experimento medium (mybatis-3, 40 139 líneas), P4.** Tras el commit de cambio y la compilación del delta, las 6 respuestas con wiki dieron el comportamiento nuevo. Poner la wiki al día costó casi lo mismo que en low (2,06 frente a 1,86 USD). Fuerza: moderada. [Nota del experimento](../../raw/notes/2026-12-22-experimento-medium-mybatis.md)
+- **Experimento medium con proyecto desconocido (fetcharr, 34 183 líneas, qwen3.8-flash), coste.** Con wiki cada pregunta costó de media un 70 % menos (0,0050 frente a 0,0165 USD). La mayor parte sale de una pregunta sobre algo inexistente, en la que el modelo sin wiki buscó sin parar; sin ella la ventaja es del 15 % y la mediana es igual. Fuerza: débil. [Nota del experimento](../../raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md)
+- **El mismo experimento, P3 y P4.** En las preguntas transversales la wiki costó menos de la mitad y dio 8 de 9 correctas frente a 5 de 9 (los parciales sin wiki son omisiones). Las 6 respuestas sobre el commit de cambio fueron correctas. Fuerza: moderada. [Nota del experimento](../../raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md)
 
 ## Evidence Against
 
 - **Experimento low, coste.** Con wiki cada pregunta costó 0,42 USD de media y 174 596 tokens de entrada; sin wiki, 0,24 USD y 96 895. La wiki fue más barata en 2 de 13 preguntas. Construirla y ponerla al día costó 10,60 USD más. Fuerza: moderada para este tamaño. [Nota del experimento](../../raw/notes/2026-12-22-experimento-low-hikaricp.md)
 - **Experimento medium, acierto y coste.** Empate en acierto (39 de 39 con wiki y sin ella). Con wiki cada pregunta costó 0,51 USD y sin wiki 0,23; la wiki no fue más barata en ninguna de las 13 preguntas. Con cuatro veces más código que en low, el coste sin wiki no subió y el coste con wiki subió un 21 %. Construir la wiki costó 30,89 USD. Fuerza: moderada. [Nota del experimento](../../raw/notes/2026-12-22-experimento-medium-mybatis.md)
+- **Experimento medium con proyecto desconocido, errores de la wiki.** La compilación dejó una afirmación falsa y las tres respuestas con wiki a esa pregunta la repitieron; sin wiki, las tres fueron correctas. En conjunto el acierto empata (33 y 32 de 39). Fuerza: moderada, porque muestra el mecanismo directamente. [Nota del experimento](../../raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md)
 
 Pendientes: tamaños high y xhigh.
 
@@ -107,6 +111,8 @@ Limitaciones conocidas antes de investigar:
 - **Un proyecto y un modelo no generalizan.** El resultado valdrá para ese proyecto, ese modelo y esa forma de compilar.
 
 - **El modelo puede responder de memoria sobre un proyecto público.** Sin código acertó 7 de 13 preguntas en low y 11 de 13 en medium. Eso reduce lo que la wiki puede aportar y explica el único fallo de la condición sin wiki.
+- **Una wiki al día puede ser falsa.** Estar compilada en `HEAD` no garantiza que lo escrito sea correcto: un error de compilación se sirve con la misma seguridad que un acierto, y `/wiki:query` no lo contrasta con el código.
+- **El caso favorable no está aislado.** La ejecución donde la wiki abarata cambia a la vez proyecto, modelo, harness y corrector respecto a la de mybatis-3.
 
 (más, durante la investigación)
 
