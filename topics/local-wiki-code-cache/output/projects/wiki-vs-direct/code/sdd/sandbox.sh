@@ -2,6 +2,7 @@
 # sandbox.sh <run dir> <command...>: runs the command in its own mount, pid and network namespaces.
 # Visible: <run dir>/proj as /work/proj, the toolchain, OpenCode and its config. Hidden: every other
 # copy of the project, the specs, other runs, transcripts. Network: opencode.ai only, through relay.py.
+# EXTRA: more directories to keep visible at their own path (qmd and its models).
 # Needs: S (runtime root), CONF (OpenCode config home), SOCK (unix socket of `relay.py out`).
 set -euo pipefail
 run=$(realpath "$1"); shift
@@ -14,8 +15,10 @@ exec unshare -m -n -p -f --mount-proc bash -euo pipefail -c '
   mount --bind "$run/proj" proj; mount --bind "$run" run
   mount -t overlay overlay -o lowerdir="$S/gh",upperdir="$run/up",workdir="$run/wk" gh
   mount --bind "$S/oc" oc; mount --bind "$S/tools" tools; mount --bind "$CONF" conf; touch sock; mount --bind "$SOCK" sock
+  for d in ${EXTRA:-}; do mkdir -p "x$d"; mount --bind "$d" "x$d"; done
   mount -t tmpfs tmpfs /home; mount -t tmpfs tmpfs /tmp; mkdir -p /root/.claude; mount -t tmpfs tmpfs /root/.claude
   mkdir -p /work/proj "$CONF" "$S"/{oc,tools,gh}
+  for d in ${EXTRA:-}; do mkdir -p "$d"; mount --bind "x$d" "$d"; done
   mount --bind proj /work/proj; mount --bind conf "$CONF"; mount --bind oc "$S/oc"; mount --bind tools "$S/tools"; mount --bind gh "$S/gh"
   mkdir -p /tmp/x; mount --bind run /tmp/x
   python3 "$st/relay.py" in "$st/sock" 3999 & sleep 0.5

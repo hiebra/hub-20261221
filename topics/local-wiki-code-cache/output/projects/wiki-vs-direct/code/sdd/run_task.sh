@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
-# run_task.sh <task> <wiki|plain> <rep>: one isolated implementation run. Needs S, X (experiment dir), UP (upstream clone), SOCK.
+# run_task.sh <task> <wiki|qmd|plain> <rep>: one isolated implementation run. Needs S, X (experiment dir), UP (upstream clone), SOCK.
 set -uo pipefail
 t=$1 c=$2 r=$3; H=$(cd "$(dirname "$0")" && pwd); run=$X/runs/$t-$c-$r
 [ -e "$run/done" ] && exit 0
 rm -rf "$run"; mkdir -p "$run/proj"
 base=$(python3 -I -c "import json,sys;print(json.load(open(sys.argv[1]))['base'])" "$X/tasks/$t/meta.json")
 git -C "$UP" archive "$base" | tar x -C "$run/proj"; python3 -I "$H/prep.py" "$run/proj"
-[ "$c" = wiki ] && cp -r "$X/wikis/$t" "$run/proj/.wiki"
+[ "$c" = plain ] || cp -r "$X/wikis/$t" "$run/proj/.wiki"
+if [ "$c" = qmd ]; then mkdir -p "$run/qmd"; cp "$X/qmdidx/$t.sqlite" "$run/qmd/index.sqlite"; cp -r "$X/qmdidx/$t.conf" "$run/qmd/conf"; export EXTRA="$S/qmd $S/qmdcache"; fi
 cd "$run/proj"; printf 'build/\n.gradle/\n.wiki/\n' >> .gitignore
 git init -q -b main; git add -A; git -c user.name=dev -c user.email=dev@example.com commit -qm "Initial import"
 { echo "Implement this change in the project."; echo; cat "$X/tasks/$t/prompt.md"; } > "$run/prompt.txt"
