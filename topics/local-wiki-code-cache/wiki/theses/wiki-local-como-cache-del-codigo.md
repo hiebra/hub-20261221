@@ -15,6 +15,7 @@ sources:
   - raw/notes/2026-12-22-experimento-low-hikaricp.md
   - raw/notes/2026-12-22-experimento-medium-mybatis.md
   - raw/notes/2026-12-23-experimento-medium-fetcharr-qwen.md
+  - raw/notes/2026-12-23-ll-medir-wiki-local-con-cambios-reales.md
 ---
 
 # Thesis: una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código
@@ -121,3 +122,7 @@ Limitaciones conocidas antes de investigar:
 ## Verdict
 
 **Status**: Investigating
+
+## See Also
+
+- [[medir-si-una-wiki-ayuda-a-un-llm|Cómo medir si una wiki local ayuda a un LLM]] ([Cómo medir si una wiki local ayuda a un LLM](../topics/medir-si-una-wiki-ayuda-a-un-llm.md)) — guía de método para esta prueba

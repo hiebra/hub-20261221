@@ -22,7 +22,7 @@ summary: "Quedan 11 de 24 ejecuciones y dos actualizaciones de la wiki. Incluye 
 Es la prueba de la tesis con trabajo real y está a medias. Los
 [resultados parciales](../../raw/notes/2026-12-23-experimento-cambios-reales-dial-core-parcial.md)
 no permiten concluir nada. Antes de seguir conviene leer las
-[lecciones de método](../../raw/notes/2026-12-23-ll-medir-wiki-local-con-cambios-reales.md)
+[guía para medirlo](../../wiki/topics/medir-si-una-wiki-ayuda-a-un-llm.md)
 y el [protocolo](../../output/projects/wiki-vs-direct/WHY.md).
 
 ## Current State
@@ -43,8 +43,9 @@ y el [protocolo](../../output/projects/wiki-vs-direct/WHY.md).
    `judge.sh T5 $X/runs/T5-<condición>-1/judge $X/runs/T5-<condición>-1/result.patch`.
    `run_suite.sh` repetiría también la condición `wiki`.
 5. `run_suite.sh 1 3 T6 T7 T8`: una repetición, tres ejecuciones a la vez.
-6. `collect.py $X $X/runs.csv`, unir las filas a las guardadas, completar la nota
-   y actualizar la tesis.
+6. `collect.py $X $X/runs.csv`, unir las filas a las guardadas, escribir una nota
+   nueva en `raw/notes/` con la pasada completa y actualizar la tesis. La nota
+   parcial no se modifica: las fuentes de `raw/` son inmutables.
 7. Presentar los resultados al usuario antes de repetir la pasada o ampliarla.
 
 ## Notes

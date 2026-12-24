@@ -26,3 +26,7 @@
 ## [2026-12-23] ll | "cómo medir si una wiki local ayuda a un LLM con cambios reales" → raw/notes/2026-12-23-ll-medir-wiki-local-con-cambios-reales.md (6 lessons, 1 articles updated)
 ## [2026-12-23] ingest | Experimento con cambios reales: ai-dial-core, resultados parciales (raw/notes/2026-12-23-experimento-cambios-reales-dial-core-parcial.md)
 ## [2026-12-23] inventory | added task terminar-la-primera-pasada-de-cambios-reales-sobre-ai-dial-core
+## [2026-12-23] compile | 1 sources → 1 new articles, 1 updated (medir-si-una-wiki-ayuda-a-un-llm, wiki-local-como-cache-del-codigo)
+## [2026-12-23] inventory | updated task terminar-la-primera-pasada-de-cambios-reales-sobre-ai-dial-core
+
+## [2026-12-23] lint | local command: 0 critical, 0 warnings, 0 suggestions, 3 auto-fixed
