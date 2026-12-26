@@ -10,3 +10,4 @@
 ## [2026-12-23] experiment | local-wiki-code-cache: medium-size run on an unknown project (fetcharr, OpenCode Go, qwen3.8-flash) recorded; thesis still investigating
 ## [2026-12-23] compile | local-wiki-code-cache: method lessons compiled into a guide; partial real-changes run recorded, thesis still investigating
 ## [2026-12-26] init | Topic wiki evaluar-agentes-de-codigo created: OpenSpec-based test battery for coding agents, first case validated
+## [2026-12-26] experiment | evaluar-agentes-de-codigo: the 21 Causeway cases checked; 5 are valid as they are

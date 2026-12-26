@@ -4,7 +4,9 @@ For every case it runs the change's tests, new or modified,
   after:   on the last code commit, once with network (fills the Maven repository) and once without;
   before:  on the parent of the first code commit with those tests copied in, without network, one module at a
            time so that a module that does not compile does not hide the others.
-"Without network" is a network namespace with only loopback, plus mvn -o.
+"Without network" is a network namespace of its own, with every interface down, plus mvn -o.
+
+An optional column `base` replaces that parent, for changes with other people's commits in between.
 
 Needs root (unshare), and in the environment: CLONE, a clone with full history; WT, the worktree to use (its
 contents are wiped); MVN, a Maven >= 3.9.12; MAVEN_ARGS for settings and local repository.
@@ -28,9 +30,9 @@ def reports():
     return r
 def mvn(mods,tests,log,net):
     for f in glob.glob(WT+'/**/target/surefire-reports',recursive=True): subprocess.run(['rm','-rf',f])
-    c=[MVN,'-B','-ntp','-fae']+([] if net else ['-o'])+['-pl',','.join(mods),'-am','test','-Dtest='+','.join(tests),
+    c=[MVN,'-B','-ntp','-fae']+([] if net else ['-o'])+['-pl',','.join(mods),'-am','test','-Dtest='+','.join(x for t in tests for x in (t,t+'$*')),   # $*: test classes nested in them
        '-Dsurefire.failIfNoSpecifiedTests=false']
-    if not net: c=['unshare','-n','sh','-c','ip link set lo up; exec "$@"','sh']+c
+    if not net: c=['unshare','-n']+c
     t=time.time()
     with open(log,'w') as f:
         try: rc=subprocess.run(c,cwd=WT,stdout=f,stderr=subprocess.STDOUT,timeout=1500).returncode
@@ -47,7 +49,7 @@ def main():
         os.makedirs(o,exist_ok=True); last=r['commit_codigo']
         first=next(c for c in git('rev-list','--first-parent','--reverse',r['commit_spec']+'..'+last).split()
                    if any(CODE.search(p) and not p.startswith('openspec/') for p in git('diff','--name-only',c+'^1',c).split('\n')))
-        base=git('rev-parse',first+'^1').strip()
+        base=git('rev-parse',r.get('base') or first+'^1').strip()
         ch=[l.split('\t') for l in git('diff','--no-renames','--name-status',base,last).splitlines()]
         tf=[(s,p) for s,p in ch if '/src/test/' in p]
         # a changed Java file with no @Test is support code for the other tests

@@ -5,6 +5,7 @@ sources:
   - raw/notes/2026-12-26-decisiones-de-la-bateria.md
   - raw/notes/2026-12-26-busqueda-de-fuentes.md
   - raw/notes/2026-12-26-causeway-primer-caso.md
+  - raw/notes/2026-12-26-causeway-21-casos-comprobados.md
 created: 2026-12-26
 updated: 2026-12-26
 tags: [bateria, caso, openspec, juez, aislamiento, agentes-de-codigo]
@@ -48,12 +49,19 @@ cambiar entre el primero y el último:
 ## Cuándo es válido el juez
 
 1. Sus tests **fallan antes** del cambio y **pasan con el código original**.
-2. Solo usan clases que ya existían o que la spec nombra. Si usan una clase
-   inventada en la solución original, otra solución correcta no compilaría.
+2. Solo exigen lo que ya existía o lo que la spec da: nombres, parámetros, tipos
+   y textos. Si usan una clase inventada en la solución original, otra solución
+   correcta no compilaría.
 3. No necesitan red ni servicios externos.
 
 Si no se cumple lo segundo, se pueden derivar tests de los escenarios
 WHEN/THEN. Hay que escribirlos sin mirar la solución y pasarles la misma prueba.
+
+**La segunda condición es la que falla.** En los 21 casos de Causeway los tests
+distinguen antes y después, sin red, pero solo 5 valen tal cual. Otro comprueba
+solo una parte, 4 necesitan un retoque y 11, tests derivados. Una comprobación
+que se limite a «antes falla, después pasa» los habría dado todos por buenos.
+Detalle: [los 21 casos](../../raw/notes/2026-12-26-causeway-21-casos-comprobados.md).
 
 ## Qué ve cada componente
 
@@ -70,6 +78,10 @@ Lo que no debe verse no está en el entorno: no basta con pedir que se ignore.
 - **Sesgo hacia lo fácil.** Descartar los `update` deja los cambios que salieron
   bien a la primera. Si todo sale resuelto, la batería no compara nada. La
   dificultad se busca por tamaño.
+- **Exigir tests válidos lo acentúa.** En Causeway, los casos que valen tal cual
+  tocan entre 1 y 6 ficheros; casi todos los grandes necesitan tests derivados.
+- **El código entre la spec y el archivo puede ser de otros.** El punto de partida
+  es el padre del primer commit del change, no el commit de la spec.
 - **El riesgo contrario con un modelo on-prem pequeño:** que lo falle todo.
 - **Fuga por entrenamiento.** Los proyectos son públicos. El aislamiento no
   impide que el modelo ya conozca la solución; ayudan los changes posteriores a
@@ -87,3 +99,4 @@ Lo que no debe verse no está en el entorno: no basta con pedir que se ignore.
 - [Decisiones sobre la batería de casos](../../raw/notes/2026-12-26-decisiones-de-la-bateria.md)
 - [Búsqueda de fuentes de casos: cifras](../../raw/notes/2026-12-26-busqueda-de-fuentes.md)
 - [Primer caso comprobado: Apache Causeway](../../raw/notes/2026-12-26-causeway-primer-caso.md)
+- [Los 21 casos de Causeway, comprobados](../../raw/notes/2026-12-26-causeway-21-casos-comprobados.md)
