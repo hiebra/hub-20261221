@@ -1,0 +1,4 @@
+q(){ for p in 1 2; do r=$(gh api -X GET search/code -f q="$1" -f per_page=100 -f page=$p --jq '.items[].repository.full_name' 2>/dev/null); [ -z "$r" ] && { sleep 5; break; }; echo "$r"; sleep 6; done; }
+for w in 'java maven' 'java gradle' 'spring boot' 'quarkus' 'junit java' 'jakarta' 'kotlin gradle' 'micronaut' 'vaadin' 'hibernate'; do q "path:openspec filename:config.yaml $w"; q "path:openspec filename:project.md $w"; done
+for w in 'src/main/java' '.java junit' 'mvn test' 'mvn verify' 'gradlew test' '@Test java' 'pom.xml' 'spring boot'; do q "path:openspec/changes/archive filename:tasks.md \"$w\""; q "path:openspec/changes/archive filename:design.md \"$w\""; done
+for l in java kotlin; do for w in openspec 'openspec in:readme'; do gh api -X GET search/repositories -f q="$w language:$l" -f per_page=100 --jq '.items[].full_name'; sleep 3; done; done
