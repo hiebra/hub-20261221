@@ -1,12 +1,12 @@
 ---
 title: "Terminar la primera pasada de cambios reales sobre ai-dial-core"
 kind: task
-status: active
-priority: p1
+status: proposed
+priority: p3
 created: 2026-12-23
-updated: 2026-12-23
-last_checked: 2026-12-23
-next_action: "Comprobar el límite de OpenCode Go, rehacer el entorno, poner la wiki al día para T7 y T8 y hacer las 11 ejecuciones que faltan."
+updated: 2026-12-24
+last_checked: 2026-12-24
+next_action: "En pausa. Al retomarla, decidir antes si se prueban cambios difíciles en lugar de completar T5 a T8."
 sources:
   - raw/notes/2026-12-23-experimento-cambios-reales-dial-core-parcial.md
   - raw/notes/2026-12-23-ll-medir-wiki-local-con-cambios-reales.md
@@ -27,6 +27,16 @@ y el [protocolo](../../output/projects/wiki-vs-direct/WHY.md).
 
 ## Current State
 
+**En pausa desde el 2026-12-24, por decisión del usuario.** Completar la pasada
+aportaría poco: en cambios sencillos todo sale resuelto y la wiki cuesta casi lo
+mismo que no tenerla. Lo que queda por saber es si ayuda en cambios difíciles,
+que tocan muchas partes del proyecto. Si se retoma, conviene probar tres o
+cuatro de esos, cercanos al commit base de T6 para que poner la wiki al día sea
+barato, y enseñárselos al usuario antes de gastar. Si tampoco hay diferencia,
+cerrar la tesis para este caso.
+
+Estado de la pasada al parar:
+
 - Hecho: T1 a T4 en `plain`, `wiki` y `qmd`, y T5 en `wiki`.
 - Falta: T5 en `plain` y `qmd`; T6, T7 y T8 en las tres condiciones; la wiki
   para T7 y T8; los índices de `qmd` de T5 a T8.
@@ -34,6 +44,8 @@ y el [protocolo](../../output/projects/wiki-vs-direct/WHY.md).
   agotó la ventana de 5 horas de OpenCode Go con unos 5,2 USD.
 
 ## Next Action
+
+Si se decide completar la pasada tal como estaba:
 
 1. Consultar el límite con `allowance.sh`. No usar el saldo de la cuenta sin
    permiso, y avisar al usuario en el momento en que se alcance un límite.

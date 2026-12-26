@@ -14,6 +14,11 @@
       "path": "topics/local-wiki-code-cache",
       "description": "Si una wiki local al día con el último commit facilita el trabajo de un LLM sobre un proyecto de código, y cómo comprobarlo",
       "status": "active"
+    },
+    "evaluar-agentes-de-codigo": {
+      "path": "topics/evaluar-agentes-de-codigo",
+      "description": "Cómo construir una batería de casos reales, sacados de changes de OpenSpec, para evaluar agentes que programan: qué es un caso, de dónde sale, cómo se juzga y cómo se aísla.",
+      "status": "active"
     }
   },
   "local_wikis": []

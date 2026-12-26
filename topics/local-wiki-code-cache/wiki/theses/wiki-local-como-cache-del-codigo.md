@@ -3,7 +3,7 @@ title: "Thesis: una wiki local al día con el último commit facilita el trabajo
 type: thesis
 status: investigating
 created: 2026-12-22
-updated: 2026-12-23
+updated: 2026-12-24
 verdict: pending
 core_claim: "En un proyecto de código, una wiki local cuyo raw referencia el src y está al día con el último commit permite que un LLM responda sobre el proyecto mejor, o igual de bien con menos coste, usando /wiki:query que el mismo LLM sin acceso a .wiki/."
 key_variables: [acceso-a-la-wiki, wiki-al-dia-con-head, raw-que-referencia-src, acierto, coste-por-pregunta, tipo-de-pregunta]
@@ -121,7 +121,7 @@ Limitaciones conocidas antes de investigar:
 
 ## Verdict
 
-**Status**: Investigating
+**Status**: Investigating — en pausa desde el 2026-12-24 por decisión del autor, sin veredicto. Cómo retomarla: [tarea del inventario](../../inventory/candidates/terminar-la-primera-pasada-de-cambios-reales-sobre-ai-dial-core.md).
 
 ## See Also
 
